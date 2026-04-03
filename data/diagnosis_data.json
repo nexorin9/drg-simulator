@@ -1,0 +1,988 @@
+{
+  "diagnoses": [
+    {
+      "code": "I10",
+      "name": "原发性高血压",
+      "mdc_code": "MDC05",
+      "adrg_code": "FK31"
+    },
+    {
+      "code": "I11.9",
+      "name": "高血压性心脏病不伴心力衰竭",
+      "mdc_code": "MDC05",
+      "adrg_code": "FK31"
+    },
+    {
+      "code": "I20.0",
+      "name": "不稳定性心绞痛",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ31"
+    },
+    {
+      "code": "I20.9",
+      "name": "冠心病",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ31"
+    },
+    {
+      "code": "I21.0",
+      "name": "急性前壁心肌梗死",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ31"
+    },
+    {
+      "code": "I21.1",
+      "name": "急性侧壁心肌梗死",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ31"
+    },
+    {
+      "code": "I21.2",
+      "name": "急性下壁心肌梗死",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ31"
+    },
+    {
+      "code": "I21.3",
+      "name": "急性心肌梗死 unspecified",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ31"
+    },
+    {
+      "code": "I21.4",
+      "name": "急性非ST段抬高型心肌梗死",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ31"
+    },
+    {
+      "code": "I21.9",
+      "name": "急性心肌梗死",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ31"
+    },
+    {
+      "code": "I25.1",
+      "name": "动脉粥样硬化性心脏病",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ31"
+    },
+    {
+      "code": "I48.0",
+      "name": "心房颤动",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ51"
+    },
+    {
+      "code": "I48.1",
+      "name": "心房扑动",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ51"
+    },
+    {
+      "code": "I48.2",
+      "name": "慢性心房颤动",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ51"
+    },
+    {
+      "code": "I48.9",
+      "name": "心房颤动和心房扑动 unspecified",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ51"
+    },
+    {
+      "code": "I49.4",
+      "name": "室性早搏",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ51"
+    },
+    {
+      "code": "I50.0",
+      "name": "充血性心力衰竭",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ41"
+    },
+    {
+      "code": "I50.1",
+      "name": "左心室衰竭",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ41"
+    },
+    {
+      "code": "I50.9",
+      "name": "心力衰竭 unspecified",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ41"
+    },
+    {
+      "code": "I63.0",
+      "name": "大脑动脉血栓形成引起的脑梗死",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES33"
+    },
+    {
+      "code": "I63.1",
+      "name": "大脑动脉栓塞引起的脑梗死",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES33"
+    },
+    {
+      "code": "I63.2",
+      "name": "脑梗死 unspecified",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES33"
+    },
+    {
+      "code": "I63.3",
+      "name": "大脑血栓形成引起的脑梗死",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES33"
+    },
+    {
+      "code": "I63.9",
+      "name": "脑梗死",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES33"
+    },
+    {
+      "code": "I60.0",
+      "name": "蛛网膜下腔出血",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES31"
+    },
+    {
+      "code": "I60.1",
+      "name": "大脑中动脉瘤破裂",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES31"
+    },
+    {
+      "code": "I60.2",
+      "name": "前交通动脉瘤破裂",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES31"
+    },
+    {
+      "code": "I60.9",
+      "name": "蛛网膜下腔出血 unspecified",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES31"
+    },
+    {
+      "code": "I61.0",
+      "name": "大脑出血",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES31"
+    },
+    {
+      "code": "I61.1",
+      "name": "脑叶出血",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES31"
+    },
+    {
+      "code": "I61.2",
+      "name": "大脑内出血",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES31"
+    },
+    {
+      "code": "I61.3",
+      "name": "脑干出血",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES31"
+    },
+    {
+      "code": "I61.9",
+      "name": "脑出血",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES31"
+    },
+    {
+      "code": "G40.0",
+      "name": "癫痫",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES42"
+    },
+    {
+      "code": "G40.1",
+      "name": "部分性癫痫",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES42"
+    },
+    {
+      "code": "G41.0",
+      "name": "癫痫大发作持续状态",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES42"
+    },
+    {
+      "code": "G41.9",
+      "name": "癫痫持续状态 unspecified",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES42"
+    },
+    {
+      "code": "G20",
+      "name": "帕金森病",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES21"
+    },
+    {
+      "code": "G21.0",
+      "name": "药物性帕金森综合征",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES21"
+    },
+    {
+      "code": "C71.0",
+      "name": "大脑恶性肿瘤",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES15"
+    },
+    {
+      "code": "C71.1",
+      "name": "额叶恶性肿瘤",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES15"
+    },
+    {
+      "code": "C71.2",
+      "name": "颞叶恶性肿瘤",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES15"
+    },
+    {
+      "code": "C71.9",
+      "name": "脑恶性肿瘤 unspecified",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES15"
+    },
+    {
+      "code": "K35.0",
+      "name": "急性阑尾炎伴弥漫性腹膜炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "GK31"
+    },
+    {
+      "code": "K35.1",
+      "name": "急性阑尾炎伴腹膜脓肿",
+      "mdc_code": "MDC06",
+      "adrg_code": "GK31"
+    },
+    {
+      "code": "K35.9",
+      "name": "急性阑尾炎 unspecified",
+      "mdc_code": "MDC06",
+      "adrg_code": "GK31"
+    },
+    {
+      "code": "K80.0",
+      "name": "胆囊结石伴急性胆囊炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "GK41"
+    },
+    {
+      "code": "K80.1",
+      "name": "胆囊结石不伴胆囊炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "GK41"
+    },
+    {
+      "code": "K81.0",
+      "name": "急性胆囊炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "GK41"
+    },
+    {
+      "code": "K81.9",
+      "name": "胆囊炎 unspecified",
+      "mdc_code": "MDC06",
+      "adrg_code": "GK41"
+    },
+    {
+      "code": "K25.0",
+      "name": "胃溃疡急性发作",
+      "mdc_code": "MDC06",
+      "adrg_code": "GJ31"
+    },
+    {
+      "code": "K25.9",
+      "name": "胃溃疡不伴出血或穿孔",
+      "mdc_code": "MDC06",
+      "adrg_code": "GJ31"
+    },
+    {
+      "code": "K26.0",
+      "name": "十二指肠溃疡急性发作",
+      "mdc_code": "MDC06",
+      "adrg_code": "GJ31"
+    },
+    {
+      "code": "K26.9",
+      "name": "十二指肠溃疡不伴出血或穿孔",
+      "mdc_code": "MDC06",
+      "adrg_code": "GJ31"
+    },
+    {
+      "code": "K52.9",
+      "name": "非感染性胃肠炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "GJ41"
+    },
+    {
+      "code": "K58.9",
+      "name": "肠易激综合征",
+      "mdc_code": "MDC06",
+      "adrg_code": "GJ41"
+    },
+    {
+      "code": "C18.9",
+      "name": "结肠恶性肿瘤",
+      "mdc_code": "MDC06",
+      "adrg_code": "GU31"
+    },
+    {
+      "code": "C16.9",
+      "name": "胃恶性肿瘤",
+      "mdc_code": "MDC06",
+      "adrg_code": "GU31"
+    },
+    {
+      "code": "S72.0",
+      "name": "股骨颈骨折",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR31"
+    },
+    {
+      "code": "S72.1",
+      "name": "股骨转子间骨折",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR31"
+    },
+    {
+      "code": "S72.2",
+      "name": "股骨干骨折",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR31"
+    },
+    {
+      "code": "S82.0",
+      "name": "髌骨骨折",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR31"
+    },
+    {
+      "code": "M80.0",
+      "name": "绝经后骨质疏松伴病理性骨折",
+      "mdc_code": "MDC08",
+      "adrg_code": "JT31"
+    },
+    {
+      "code": "M80.9",
+      "name": "骨质疏松 unspecified",
+      "mdc_code": "MDC08",
+      "adrg_code": "JT31"
+    },
+    {
+      "code": "M86.0",
+      "name": "急性血源性骨髓炎",
+      "mdc_code": "MDC08",
+      "adrg_code": "JT31"
+    },
+    {
+      "code": "M86.9",
+      "name": "骨髓炎 unspecified",
+      "mdc_code": "MDC08",
+      "adrg_code": "JT31"
+    },
+    {
+      "code": "M16.0",
+      "name": "原发性双侧髋关节骨关节炎",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR41"
+    },
+    {
+      "code": "M16.1",
+      "name": "原发性单侧髋关节骨关节炎",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR41"
+    },
+    {
+      "code": "M17.0",
+      "name": "原发性双侧膝关节骨关节炎",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR41"
+    },
+    {
+      "code": "M17.1",
+      "name": "原发性单侧膝关节骨关节炎",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR41"
+    },
+    {
+      "code": "M51.0",
+      "name": "腰部和其它椎间盘突出伴脊髓病",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR51"
+    },
+    {
+      "code": "M51.1",
+      "name": "腰部和其它椎间盘突出不伴脊髓病",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR51"
+    },
+    {
+      "code": "M54.3",
+      "name": "坐骨神经痛",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR51"
+    },
+    {
+      "code": "M54.5",
+      "name": "腰痛",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR51"
+    },
+    {
+      "code": "M79.3",
+      "name": "结缔组织疾病 unspecified",
+      "mdc_code": "MDC08",
+      "adrg_code": "JU31"
+    },
+    {
+      "code": "O80.0",
+      "name": "自然分娩",
+      "mdc_code": "MDC14",
+      "adrg_code": "OB11"
+    },
+    {
+      "code": "O80.9",
+      "name": "阴道分娩 unspecified",
+      "mdc_code": "MDC14",
+      "adrg_code": "OB11"
+    },
+    {
+      "code": "O36.9",
+      "name": "妊娠合并症 unspecified",
+      "mdc_code": "MDC14",
+      "adrg_code": "OD11"
+    },
+    {
+      "code": "O14.9",
+      "name": "子痫前期 unspecified",
+      "mdc_code": "MDC14",
+      "adrg_code": "OD11"
+    },
+    {
+      "code": "O14.0",
+      "name": "重度子痫前期",
+      "mdc_code": "MDC14",
+      "adrg_code": "OD11"
+    },
+    {
+      "code": "O75.8",
+      "name": "其它产程并发症",
+      "mdc_code": "MDC14",
+      "adrg_code": "OD11"
+    },
+    {
+      "code": "O03.0",
+      "name": "自然流产伴并发症",
+      "mdc_code": "MDC14",
+      "adrg_code": "OC11"
+    },
+    {
+      "code": "O03.9",
+      "name": "自然流产不伴并发症",
+      "mdc_code": "MDC14",
+      "adrg_code": "OC11"
+    },
+    {
+      "code": "O00.9",
+      "name": "异位妊娠 unspecified",
+      "mdc_code": "MDC14",
+      "adrg_code": "OB31"
+    },
+    {
+      "code": "O00.0",
+      "name": "腹腔妊娠",
+      "mdc_code": "MDC14",
+      "adrg_code": "OB31"
+    },
+    {
+      "code": "O00.1",
+      "name": "输卵管妊娠",
+      "mdc_code": "MDC14",
+      "adrg_code": "OB31"
+    },
+    {
+      "code": "O74.1",
+      "name": "腰麻并发症",
+      "mdc_code": "MDC14",
+      "adrg_code": "OB21"
+    },
+    {
+      "code": "O82.0",
+      "name": "选择性剖宫产不伴并发症",
+      "mdc_code": "MDC14",
+      "adrg_code": "OB21"
+    },
+    {
+      "code": "O82.9",
+      "name": "剖宫产 unspecified",
+      "mdc_code": "MDC14",
+      "adrg_code": "OB21"
+    },
+    {
+      "code": "G45.9",
+      "name": "短暂性脑缺血发作 unspecified",
+      "mdc_code": "MDC01",
+      "adrg_code": "ET31"
+    },
+    {
+      "code": "G45.0",
+      "name": "椎基底动脉供血不足",
+      "mdc_code": "MDC01",
+      "adrg_code": "ET31"
+    },
+    {
+      "code": "G45.1",
+      "name": "颈内动脉供血不足",
+      "mdc_code": "MDC01",
+      "adrg_code": "ET31"
+    },
+    {
+      "code": "I08.0",
+      "name": "心脏瓣膜疾病伴心房颤动",
+      "mdc_code": "MDC05",
+      "adrg_code": "FL31"
+    },
+    {
+      "code": "I08.9",
+      "name": "心脏瓣膜疾病 unspecified",
+      "mdc_code": "MDC05",
+      "adrg_code": "FL31"
+    },
+    {
+      "code": "I35.0",
+      "name": "主动脉瓣狭窄",
+      "mdc_code": "MDC05",
+      "adrg_code": "FL31"
+    },
+    {
+      "code": "I35.2",
+      "name": "主动脉瓣关闭不全",
+      "mdc_code": "MDC05",
+      "adrg_code": "FL31"
+    },
+    {
+      "code": "I36.0",
+      "name": "非风湿性二尖瓣狭窄",
+      "mdc_code": "MDC05",
+      "adrg_code": "FL31"
+    },
+    {
+      "code": "I73.9",
+      "name": "周围血管疾病 unspecified",
+      "mdc_code": "MDC05",
+      "adrg_code": "FM31"
+    },
+    {
+      "code": "I73.0",
+      "name": "雷诺综合征",
+      "mdc_code": "MDC05",
+      "adrg_code": "FM31"
+    },
+    {
+      "code": "I73.1",
+      "name": "血栓性脉管炎",
+      "mdc_code": "MDC05",
+      "adrg_code": "FM31"
+    },
+    {
+      "code": "B18.0",
+      "name": "慢性乙型肝炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "EH31"
+    },
+    {
+      "code": "B18.2",
+      "name": "慢性丙型肝炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "EH31"
+    },
+    {
+      "code": "B15.9",
+      "name": "急性甲型肝炎不伴肝昏迷",
+      "mdc_code": "MDC06",
+      "adrg_code": "EH31"
+    },
+    {
+      "code": "B16.9",
+      "name": "急性乙型肝炎不伴 delta 因子不伴肝昏迷",
+      "mdc_code": "MDC06",
+      "adrg_code": "EH31"
+    },
+    {
+      "code": "K80.3",
+      "name": "胆总管结石伴胆管炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "HC31"
+    },
+    {
+      "code": "K80.4",
+      "name": "胆总管结石不伴胆管炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "HC31"
+    },
+    {
+      "code": "K83.0",
+      "name": "胆管炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "HC31"
+    },
+    {
+      "code": "K85.2",
+      "name": "酒精性急性胰腺炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "HX31"
+    },
+    {
+      "code": "K85.3",
+      "name": "胆源性急性胰腺炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "HX31"
+    },
+    {
+      "code": "K85.8",
+      "name": "其他急性胰腺炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "HX31"
+    },
+    {
+      "code": "K85.9",
+      "name": "急性胰腺炎 unspecified",
+      "mdc_code": "MDC06",
+      "adrg_code": "HX31"
+    },
+    {
+      "code": "S88.0",
+      "name": "膝以上水平的下肢切断",
+      "mdc_code": "MDC08",
+      "adrg_code": "JS31"
+    },
+    {
+      "code": "S88.1",
+      "name": "膝以下水平的下肢切断",
+      "mdc_code": "MDC08",
+      "adrg_code": "JS31"
+    },
+    {
+      "code": "S88.9",
+      "name": "下肢切断 unspecified",
+      "mdc_code": "MDC08",
+      "adrg_code": "JS31"
+    },
+    {
+      "code": "S66.0",
+      "name": "腕和手 level 屈肌和肌腱损伤",
+      "mdc_code": "MDC08",
+      "adrg_code": "JS41"
+    },
+    {
+      "code": "S66.1",
+      "name": "腕和手 level 伸肌和肌腱损伤",
+      "mdc_code": "MDC08",
+      "adrg_code": "JS41"
+    },
+    {
+      "code": "S46.0",
+      "name": "肩和上臂 level 肌腱损伤",
+      "mdc_code": "MDC08",
+      "adrg_code": "JS41"
+    },
+    {
+      "code": "O42.0",
+      "name": "胎膜早破伴分娩",
+      "mdc_code": "MDC14",
+      "adrg_code": "PR31"
+    },
+    {
+      "code": "O42.1",
+      "name": "胎膜早破不伴分娩",
+      "mdc_code": "MDC14",
+      "adrg_code": "PR31"
+    },
+    {
+      "code": "O42.9",
+      "name": "胎膜早破 unspecified",
+      "mdc_code": "MDC14",
+      "adrg_code": "PR31"
+    },
+    {
+      "code": "O30.0",
+      "name": "双胎妊娠",
+      "mdc_code": "MDC14",
+      "adrg_code": "MU31"
+    },
+    {
+      "code": "O30.1",
+      "name": "三胎妊娠",
+      "mdc_code": "MDC14",
+      "adrg_code": "MU31"
+    },
+    {
+      "code": "O30.9",
+      "name": "多胎妊娠 unspecified",
+      "mdc_code": "MDC14",
+      "adrg_code": "MU31"
+    },
+    {
+      "code": "O86.0",
+      "name": "产褥期伤口感染",
+      "mdc_code": "MDC14",
+      "adrg_code": "OB41"
+    },
+    {
+      "code": "O85",
+      "name": "产褥期脓毒症",
+      "mdc_code": "MDC14",
+      "adrg_code": "OB41"
+    },
+    {
+      "code": "O90.0",
+      "name": "产褥期乳腺炎",
+      "mdc_code": "MDC14",
+      "adrg_code": "OB41"
+    },
+    {
+      "code": "E11.9",
+      "name": "2型糖尿病无并发症",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ31"
+    },
+    {
+      "code": "G40.9",
+      "name": "癫痫",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES42"
+    },
+    {
+      "code": "J18.9",
+      "name": "肺炎，未特指",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ31"
+    },
+    {
+      "code": "J96.0",
+      "name": "急性呼吸衰竭",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ41"
+    },
+    {
+      "code": "K29.5",
+      "name": "慢性胃炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "GJ31"
+    },
+    {
+      "code": "K59.0",
+      "name": "便秘",
+      "mdc_code": "MDC06",
+      "adrg_code": "GJ41"
+    },
+    {
+      "code": "K65.0",
+      "name": "急性腹膜炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "GK31"
+    },
+    {
+      "code": "K65.9",
+      "name": "腹膜炎",
+      "mdc_code": "MDC06",
+      "adrg_code": "GK31"
+    },
+    {
+      "code": "K72.9",
+      "name": "肝功能衰竭",
+      "mdc_code": "MDC06",
+      "adrg_code": "EH31"
+    },
+    {
+      "code": "K76.0",
+      "name": "脂肪肝",
+      "mdc_code": "MDC06",
+      "adrg_code": "EH31"
+    },
+    {
+      "code": "K76.6",
+      "name": "门静脉高压",
+      "mdc_code": "MDC06",
+      "adrg_code": "EH31"
+    },
+    {
+      "code": "K92.2",
+      "name": "胃肠道出血",
+      "mdc_code": "MDC06",
+      "adrg_code": "GJ31"
+    },
+    {
+      "code": "L97.9",
+      "name": "下肢溃疡",
+      "mdc_code": "MDC05",
+      "adrg_code": "FM31"
+    },
+    {
+      "code": "M05.9",
+      "name": "类风湿性关节炎",
+      "mdc_code": "MDC08",
+      "adrg_code": "JU31"
+    },
+    {
+      "code": "M15.9",
+      "name": "多关节炎",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR41"
+    },
+    {
+      "code": "M17.9",
+      "name": "膝关节骨关节炎",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR41"
+    },
+    {
+      "code": "M32.1",
+      "name": "狼疮性肾炎",
+      "mdc_code": "MDC08",
+      "adrg_code": "JU31"
+    },
+    {
+      "code": "M32.9",
+      "name": "系统性红斑狼疮",
+      "mdc_code": "MDC08",
+      "adrg_code": "JU31"
+    },
+    {
+      "code": "M48.9",
+      "name": "脊椎病",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR51"
+    },
+    {
+      "code": "M84.4",
+      "name": "病理性骨折",
+      "mdc_code": "MDC08",
+      "adrg_code": "JT31"
+    },
+    {
+      "code": "N17.9",
+      "name": "急性肾损伤",
+      "mdc_code": "MDC05",
+      "adrg_code": "FJ41"
+    },
+    {
+      "code": "O08.1",
+      "name": "流产后并发症",
+      "mdc_code": "MDC14",
+      "adrg_code": "OC11"
+    },
+    {
+      "code": "O10.9",
+      "name": "妊娠合并高血压",
+      "mdc_code": "MDC14",
+      "adrg_code": "OD11"
+    },
+    {
+      "code": "O61.9",
+      "name": "胎膜早破",
+      "mdc_code": "MDC14",
+      "adrg_code": "PR31"
+    },
+    {
+      "code": "O72.1",
+      "name": "产后出血",
+      "mdc_code": "MDC14",
+      "adrg_code": "OB11"
+    },
+    {
+      "code": "O86.4",
+      "name": "产褥期泌尿道感染",
+      "mdc_code": "MDC14",
+      "adrg_code": "OB41"
+    },
+    {
+      "code": "O99.0",
+      "name": "妊娠合并糖尿病",
+      "mdc_code": "MDC14",
+      "adrg_code": "OD11"
+    },
+    {
+      "code": "S32.0",
+      "name": "腰椎骨折",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR51"
+    },
+    {
+      "code": "S72.3",
+      "name": "股骨骨折",
+      "mdc_code": "MDC08",
+      "adrg_code": "JS31"
+    },
+    {
+      "code": "S82.2",
+      "name": "胫骨骨折",
+      "mdc_code": "MDC08",
+      "adrg_code": "JS31"
+    },
+    {
+      "code": "T14.7",
+      "name": "挤压伤",
+      "mdc_code": "MDC08",
+      "adrg_code": "JS31"
+    },
+    {
+      "code": "T79.3",
+      "name": "伤口感染",
+      "mdc_code": "MDC08",
+      "adrg_code": "JS31"
+    },
+    {
+      "code": "T84.1",
+      "name": "脊柱内固定装置障碍",
+      "mdc_code": "MDC08",
+      "adrg_code": "JR51"
+    },
+    {
+      "code": "Z87.1",
+      "name": "个人史-消化系统疾病",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES42"
+    },
+    {
+      "code": "D33.9",
+      "name": "脑良性肿瘤",
+      "mdc_code": "MDC01",
+      "adrg_code": "ES15"
+    },
+    {
+      "code": "C34.9",
+      "name": "肺恶性肿瘤",
+      "mdc_code": "MDC06",
+      "adrg_code": "GU31"
+    },
+    {
+      "code": "C76.9",
+      "name": "消化系统继发性恶性肿瘤",
+      "mdc_code": "MDC06",
+      "adrg_code": "GU31"
+    },
+    {
+      "code": "I85.0",
+      "name": "食管静脉曲张破裂出血",
+      "mdc_code": "MDC06",
+      "adrg_code": "EH31"
+    }
+  ]
+}

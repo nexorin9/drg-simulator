@@ -1,0 +1,501 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "ICD-9-CM-3 手术操作与 ADRG 映射关系",
+  "procedures": [
+    {
+      "code": "36.06",
+      "name": "经皮冠状动脉药物洗脱支架植入术",
+      "adrg_codes": ["FJ61"]
+    },
+    {
+      "code": "36.07",
+      "name": "经皮冠状动脉非药物洗脱支架植入术",
+      "adrg_codes": ["FJ61"]
+    },
+    {
+      "code": "36.01",
+      "name": "单根冠状动脉血管成形术",
+      "adrg_codes": ["FJ61"]
+    },
+    {
+      "code": "36.02",
+      "name": "两根冠状动脉血管成形术",
+      "adrg_codes": ["FJ61"]
+    },
+    {
+      "code": "37.22",
+      "name": "心房间隔穿刺术",
+      "adrg_codes": ["FJ51"]
+    },
+    {
+      "code": "37.24",
+      "name": "室上性心动过速射频消融术",
+      "adrg_codes": ["FJ51"]
+    },
+    {
+      "code": "37.26",
+      "name": "心室颤动射频消融术",
+      "adrg_codes": ["FJ51"]
+    },
+    {
+      "code": "37.34",
+      "name": "心脏起搏器置换术",
+      "adrg_codes": ["FJ51"]
+    },
+    {
+      "code": "37.11",
+      "name": "永久性心脏起搏器植入术",
+      "adrg_codes": ["FJ51"]
+    },
+    {
+      "code": "00.66",
+      "name": "经皮冠状动脉腔内血管成形术(PTCA)",
+      "adrg_codes": ["FJ61"]
+    },
+    {
+      "code": "00.69",
+      "name": "冠状动脉腔内斑块切除术",
+      "adrg_codes": ["FJ61"]
+    },
+    {
+      "code": "31.1",
+      "name": "气管切开术",
+      "adrg_codes": ["ES31"]
+    },
+    {
+      "code": "31.71",
+      "name": "喉镜检查伴异物取出",
+      "adrg_codes": ["ES31"]
+    },
+    {
+      "code": "38.11",
+      "name": "颅内血管切开术",
+      "adrg_codes": ["ES31"]
+    },
+    {
+      "code": "38.31",
+      "name": "脑动脉瘤夹闭术",
+      "adrg_codes": ["ES31"]
+    },
+    {
+      "code": "38.41",
+      "name": "脑动脉取栓术",
+      "adrg_codes": ["ES31"]
+    },
+    {
+      "code": "38.61",
+      "name": "脑动静脉瘘栓塞术",
+      "adrg_codes": ["ES31"]
+    },
+    {
+      "code": "01.14",
+      "name": "脑肿瘤切除术",
+      "adrg_codes": ["ES15"]
+    },
+    {
+      "code": "01.18",
+      "name": "颅内病损切除术",
+      "adrg_codes": ["ES15"]
+    },
+    {
+      "code": "01.24",
+      "name": "开颅减压术",
+      "adrg_codes": ["ES31"]
+    },
+    {
+      "code": "01.39",
+      "name": "颅内引流术",
+      "adrg_codes": ["ES31"]
+    },
+    {
+      "code": "79.31",
+      "name": "股骨骨折切开复位内固定术",
+      "adrg_codes": ["JR31"]
+    },
+    {
+      "code": "79.35",
+      "name": "胫骨骨折切开复位内固定术",
+      "adrg_codes": ["JR31"]
+    },
+    {
+      "code": "79.36",
+      "name": "腓骨骨折切开复位内固定术",
+      "adrg_codes": ["JR31"]
+    },
+    {
+      "code": "78.55",
+      "name": "髋关节置换术(全髋)",
+      "adrg_codes": ["JR41"]
+    },
+    {
+      "code": "81.51",
+      "name": "全膝关节置换术",
+      "adrg_codes": ["JR41"]
+    },
+    {
+      "code": "81.52",
+      "name": "部分膝关节置换术",
+      "adrg_codes": ["JR41"]
+    },
+    {
+      "code": "81.54",
+      "name": "全膝关节置换术(再次)",
+      "adrg_codes": ["JR41"]
+    },
+    {
+      "code": "03.53",
+      "name": "椎管减压术",
+      "adrg_codes": ["JR51"]
+    },
+    {
+      "code": "03.09",
+      "name": "脊髓探查术",
+      "adrg_codes": ["JR51"]
+    },
+    {
+      "code": "81.00",
+      "name": "脊柱融合术(部位不明)",
+      "adrg_codes": ["JR51"]
+    },
+    {
+      "code": "81.61",
+      "name": "腰椎椎间盘切除术",
+      "adrg_codes": ["JR51"]
+    },
+    {
+      "code": "81.65",
+      "name": "经皮椎体成形术",
+      "adrg_codes": ["JR51"]
+    },
+    {
+      "code": "78.49",
+      "name": "病理性骨折内固定术",
+      "adrg_codes": ["JT31"]
+    },
+    {
+      "code": "78.69",
+      "name": "骨髓炎病灶清除术",
+      "adrg_codes": ["JT31"]
+    },
+    {
+      "code": "47.01",
+      "name": "阑尾切除术(开放性)",
+      "adrg_codes": ["GK31"]
+    },
+    {
+      "code": "47.09",
+      "name": "腹腔镜阑尾切除术",
+      "adrg_codes": ["GK31"]
+    },
+    {
+      "code": "51.22",
+      "name": "胆囊切除术(开放性)",
+      "adrg_codes": ["GK41"]
+    },
+    {
+      "code": "51.23",
+      "name": "腹腔镜胆囊切除术",
+      "adrg_codes": ["GK41"]
+    },
+    {
+      "code": "51.24",
+      "name": "腹腔镜胆囊切除术(经胆囊管胆道镜检查)",
+      "adrg_codes": ["GK41"]
+    },
+    {
+      "code": "51.14",
+      "name": "经皮胆总管取石术",
+      "adrg_codes": ["GK41"]
+    },
+    {
+      "code": "51.32",
+      "name": "胆囊造口术",
+      "adrg_codes": ["GK41"]
+    },
+    {
+      "code": "44.41",
+      "name": "胃溃疡穿孔修补术",
+      "adrg_codes": ["GJ31"]
+    },
+    {
+      "code": "44.29",
+      "name": "胃部分切除术",
+      "adrg_codes": ["GJ31"]
+    },
+    {
+      "code": "43.19",
+      "name": "胃造口术",
+      "adrg_codes": ["GJ31"]
+    },
+    {
+      "code": "45.62",
+      "name": "小肠部分切除术",
+      "adrg_codes": ["GJ41"]
+    },
+    {
+      "code": "45.41",
+      "name": "结肠切除术",
+      "adrg_codes": ["GJ41"]
+    },
+    {
+      "code": "46.03",
+      "name": "结肠造口术",
+      "adrg_codes": ["GJ41"]
+    },
+    {
+      "code": "45.71",
+      "name": "回肠-横结肠吻合术",
+      "adrg_codes": ["GJ41"]
+    },
+    {
+      "code": "43.89",
+      "name": "全胃切除术(食管-胃切除)",
+      "adrg_codes": ["GU31"]
+    },
+    {
+      "code": "43.5",
+      "name": "根治性胃切除术",
+      "adrg_codes": ["GU31"]
+    },
+    {
+      "code": "45.76",
+      "name": "直肠切除术",
+      "adrg_codes": ["GU31"]
+    },
+    {
+      "code": "48.69",
+      "name": "直肠根治术(Miles术)",
+      "adrg_codes": ["GU31"]
+    },
+    {
+      "code": "68.41",
+      "name": "腹腔镜全子宫切除术",
+      "adrg_codes": ["OB21"]
+    },
+    {
+      "code": "68.49",
+      "name": "全子宫切除术(其他)",
+      "adrg_codes": ["OB21"]
+    },
+    {
+      "code": "68.31",
+      "name": "腹腔镜次全子宫切除术",
+      "adrg_codes": ["OB21"]
+    },
+    {
+      "code": "74.99",
+      "name": "剖宫产术",
+      "adrg_codes": ["OB21"]
+    },
+    {
+      "code": "74.1",
+      "name": "子宫下段横切口剖宫产术",
+      "adrg_codes": ["OB21"]
+    },
+    {
+      "code": "66.01",
+      "name": "腹腔镜输卵管卵巢切除术",
+      "adrg_codes": ["OB31"]
+    },
+    {
+      "code": "66.51",
+      "name": "输卵管妊娠清除术",
+      "adrg_codes": ["OB31"]
+    },
+    {
+      "code": "69.02",
+      "name": "流产吸引刮宫术",
+      "adrg_codes": ["OC11"]
+    },
+    {
+      "code": "69.51",
+      "name": "人工流产术",
+      "adrg_codes": ["OC11"]
+    },
+    {
+      "code": "96.04",
+      "name": "气管内插管",
+      "adrg_codes": ["OD11"]
+    },
+    {
+      "code": "96.71",
+      "name": "持续性正压呼吸机辅助通气(CPAP)",
+      "adrg_codes": ["OD11"]
+    },
+    {
+      "code": "93.90",
+      "name": "无创机械通气",
+      "adrg_codes": ["OD11"]
+    },
+    {
+      "code": "38.12",
+      "name": "颅内动脉内膜切除术",
+      "adrg_codes": ["ET31"]
+    },
+    {
+      "code": "39.74",
+      "name": "颅外动脉旁路术",
+      "adrg_codes": ["ET31"]
+    },
+    {
+      "code": "35.21",
+      "name": "主动脉瓣机械瓣膜置换术",
+      "adrg_codes": ["FL31"]
+    },
+    {
+      "code": "35.22",
+      "name": "主动脉瓣生物瓣膜置换术",
+      "adrg_codes": ["FL31"]
+    },
+    {
+      "code": "35.12",
+      "name": "二尖瓣修复术",
+      "adrg_codes": ["FL31"]
+    },
+    {
+      "code": "35.13",
+      "name": "二尖瓣置换术",
+      "adrg_codes": ["FL31"]
+    },
+    {
+      "code": "35.05",
+      "name": "心脏瓣膜病损切除术",
+      "adrg_codes": ["FL31"]
+    },
+    {
+      "code": "39.22",
+      "name": "主动脉-股动脉旁路移植术",
+      "adrg_codes": ["FM31"]
+    },
+    {
+      "code": "39.23",
+      "name": "颈动脉内膜切除术",
+      "adrg_codes": ["FM31"]
+    },
+    {
+      "code": "39.26",
+      "name": "下肢动脉旁路移植术",
+      "adrg_codes": ["FM31"]
+    },
+    {
+      "code": "38.86",
+      "name": "腹腔动脉切除术",
+      "adrg_codes": ["FM31"]
+    },
+    {
+      "code": "50.14",
+      "name": "肝活检",
+      "adrg_codes": ["EH31"]
+    },
+    {
+      "code": "51.59",
+      "name": "胆总管探查术",
+      "adrg_codes": ["HC31"]
+    },
+    {
+      "code": "51.36",
+      "name": "胆总管空肠吻合术",
+      "adrg_codes": ["HC31"]
+    },
+    {
+      "code": "51.37",
+      "name": "胆总管狭窄修复术",
+      "adrg_codes": ["HC31"]
+    },
+    {
+      "code": "51.51",
+      "name": "胆总管切开取石术",
+      "adrg_codes": ["HC31"]
+    },
+    {
+      "code": "52.09",
+      "name": "胰腺切开引流术",
+      "adrg_codes": ["HX31"]
+    },
+    {
+      "code": "52.13",
+      "name": "胰腺囊肿内引流术",
+      "adrg_codes": ["HX31"]
+    },
+    {
+      "code": "52.22",
+      "name": "胰腺病损切除术",
+      "adrg_codes": ["HX31"]
+    },
+    {
+      "code": "84.01",
+      "name": "下肢截断术(再植前)",
+      "adrg_codes": ["JS31"]
+    },
+    {
+      "code": "84.11",
+      "name": "足截断术",
+      "adrg_codes": ["JS31"]
+    },
+    {
+      "code": "84.12",
+      "name": "踝截断术",
+      "adrg_codes": ["JS31"]
+    },
+    {
+      "code": "84.15",
+      "name": "大腿截断术",
+      "adrg_codes": ["JS31"]
+    },
+    {
+      "code": "84.17",
+      "name": "髋关节离断术",
+      "adrg_codes": ["JS31"]
+    },
+    {
+      "code": "83.65",
+      "name": "伤口缝合术(肌肉)",
+      "adrg_codes": ["JS41"]
+    },
+    {
+      "code": "83.13",
+      "name": "肌腱缝合术",
+      "adrg_codes": ["JS41"]
+    },
+    {
+      "code": "83.14",
+      "name": "韧带缝合术",
+      "adrg_codes": ["JS41"]
+    },
+    {
+      "code": "83.02",
+      "name": "肌肉病损切除术",
+      "adrg_codes": ["JS41"]
+    },
+    {
+      "code": "73.1",
+      "name": "人工破膜术",
+      "adrg_codes": ["PR31"]
+    },
+    {
+      "code": "73.9",
+      "name": "其它助产技术",
+      "adrg_codes": ["PR31", "MU31"]
+    },
+    {
+      "code": "75.91",
+      "name": "子宫切开术(多胎妊娠)",
+      "adrg_codes": ["MU31"]
+    },
+    {
+      "code": "75.4",
+      "name": "产钳助娩术",
+      "adrg_codes": ["OB41"]
+    },
+    {
+      "code": "75.5",
+      "name": "臀位助娩术",
+      "adrg_codes": ["OB41"]
+    },
+    {
+      "code": "75.62",
+      "name": "子宫动脉结扎术",
+      "adrg_codes": ["OB41"]
+    }
+  ]
+}

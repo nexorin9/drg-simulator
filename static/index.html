@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRG诊断选择实时分组模拟器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>DRG诊断选择实时分组模拟器</h1>
+            <p class="subtitle">基于CN-DRG/CHS-DRG规则，实时模拟DRG分组结果和医保收入差异</p>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 左侧：输入区域 -->
+            <section class="input-section">
+                <!-- 模式切换 -->
+                <div class="mode-toggle">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="compareMode">
+                        <span class="toggle-text">对比模式</span>
+                    </label>
+                </div>
+
+                <!-- 主诊断输入 -->
+                <div class="input-group">
+                    <label for="mainDiagnosis">主诊断 <span class="required">*</span></label>
+                    <div class="search-input-wrapper">
+                        <input
+                            type="text"
+                            id="mainDiagnosis"
+                            class="search-input"
+                            placeholder="输入ICD-10编码或诊断名称搜索"
+                            autocomplete="off"
+                        >
+                        <div id="mainDiagnosisDropdown" class="dropdown hidden"></div>
+                    </div>
+                    <div id="mainDiagnosisSelected" class="selected-item hidden">
+                        <span class="selected-code"></span>
+                        <span class="selected-name"></span>
+                        <button type="button" class="btn-remove" onclick="removeMainDiagnosis()">×</button>
+                    </div>
+                </div>
+
+                <!-- 次诊断输入 -->
+                <div class="input-group">
+                    <label>次诊断</label>
+                    <div class="search-input-wrapper">
+                        <input
+                            type="text"
+                            id="secondaryDiagnosis"
+                            class="search-input"
+                            placeholder="输入ICD-10编码或诊断名称搜索"
+                            autocomplete="off"
+                        >
+                        <div id="secondaryDiagnosisDropdown" class="dropdown hidden"></div>
+                    </div>
+                    <div id="secondaryDiagnosisList" class="selected-list"></div>
+                </div>
+
+                <!-- 手术操作输入 -->
+                <div class="input-group">
+                    <label>手术操作</label>
+                    <div class="search-input-wrapper">
+                        <input
+                            type="text"
+                            id="procedureInput"
+                            class="search-input"
+                            placeholder="输入ICD-9-CM-3编码或手术名称搜索"
+                            autocomplete="off"
+                        >
+                        <div id="procedureDropdown" class="dropdown hidden"></div>
+                    </div>
+                    <div id="procedureList" class="selected-list"></div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="button-group">
+                    <button type="button" id="simulateBtn" class="btn btn-primary" onclick="simulate()">
+                        开始模拟
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="clearAll()">
+                        清空
+                    </button>
+                </div>
+
+                <!-- 对比模式面板 -->
+                <div id="comparePanel" class="compare-panel hidden">
+                    <h3>诊断组合列表</h3>
+                    <div id="combinationList" class="combination-list"></div>
+                    <button type="button" class="btn btn-primary" onclick="addCombination()">
+                        添加当前组合
+                    </button>
+                    <button type="button" id="compareBtn" class="btn btn-accent hidden" onclick="runCompare()">
+                        执行对比
+                    </button>
+                </div>
+            </section>
+
+            <!-- 右侧：结果区域 -->
+            <section class="result-section">
+                <!-- 单次模拟结果 -->
+                <div id="singleResult" class="result-card hidden">
+                    <h2>分组结果</h2>
+                    <div class="result-content">
+                        <div class="result-main">
+                            <div class="drg-code" id="drgCode">--</div>
+                            <div class="drg-name" id="drgName">--</div>
+                        </div>
+                        <div class="result-details">
+                            <div class="detail-row">
+                                <span class="detail-label">MDC分类：</span>
+                                <span class="detail-value" id="mdcInfo">--</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">ADRG组：</span>
+                                <span class="detail-value" id="adrgInfo">--</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">DRG权重：</span>
+                                <span class="detail-value" id="drgWeight">--</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">费率：</span>
+                                <span class="detail-value" id="drgRate">--</span>
+                            </div>
+                            <div class="detail-row highlight">
+                                <span class="detail-label">预估收入：</span>
+                                <span class="detail-value" id="estimatedIncome">--</span>
+                            </div>
+                        </div>
+                        <!-- CC/MCC详情 -->
+                        <div id="ccMccDetails" class="cc-mcc-details hidden">
+                            <h3>并发症/合并症判定</h3>
+                            <table class="cc-mcc-table">
+                                <thead>
+                                    <tr>
+                                        <th>诊断编码</th>
+                                        <th>诊断名称</th>
+                                        <th>判定</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ccMccTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 对比结果 -->
+                <div id="compareResult" class="compare-result hidden">
+                    <h2>对比结果</h2>
+                    <div class="compare-summary">
+                        <div class="summary-item">
+                            <span class="summary-label">收入差距：</span>
+                            <span class="summary-value" id="incomeDiff">--</span>
+                        </div>
+                    </div>
+                    <div id="compareTable" class="compare-table-wrapper"></div>
+                </div>
+
+                <!-- 加载状态 -->
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>分组计算中...</p>
+                </div>
+
+                <!-- 错误提示 -->
+                <div id="errorMessage" class="error-message hidden"></div>
+
+                <!-- 初始提示 -->
+                <div id="initialHint" class="initial-hint">
+                    <div class="hint-icon">💡</div>
+                    <p>请输入主诊断开始模拟分组</p>
+                    <p class="hint-sub">支持ICD-10编码和诊断名称搜索</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>本工具仅供辅助参考使用，实际DRG分组结果以当地医保经办机构审核为准</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

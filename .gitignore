@@ -1,0 +1,54 @@
+# Environment
+.env
+.venv/
+venv/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Linting
+.ruff_cache/
+.mypy_cache/
+
+# Project specific
+data/*.json
+!data/mdc_data.json
+!data/adrg_data.json
+!data/drg_data.json
+!data/diagnosis_data.json
+!data/procedure_mapping.json
+!data/mdc_schema.json
+!data/adrg_schema.json
+!data/drg_schema.json
+logs/
+*.log
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Round metadata (not project files)
+score.json

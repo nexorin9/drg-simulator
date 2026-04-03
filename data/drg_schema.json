@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DRG Data Schema",
+  "description": "CHS-DRG DRG 分组条目数据结构，包含权重、费率和 CC/MCC 列表",
+  "type": "object",
+  "properties": {
+    "drgs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "weight", "adrg_code", "cc_list", "mcc_list"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}\\d{2}[A-Z]$",
+            "description": "DRG 编码，格式：2位字母+2位数字+1位字母后缀"
+          },
+          "name": {
+            "type": "string",
+            "description": "DRG 名称"
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "description": "DRG 相对权重"
+          },
+          "adrg_code": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}\\d{2}[A-Z]?$",
+            "description": "所属 ADRG 编码"
+          },
+          "cc_list": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["code", "name"],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "description": "ICD-10 诊断编码"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "诊断名称"
+                }
+              }
+            },
+            "description": "CC（并发症/合并症）列表，影响分组层级"
+          },
+          "mcc_list": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["code", "name"],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "description": "ICD-10 诊断编码"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "诊断名称"
+                }
+              }
+            },
+            "description": "MCC（主要并发症/合并症）列表，影响分组层级"
+          }
+        }
+      }
+    },
+    "default_rate": {
+      "type": "number",
+      "minimum": 0,
+      "description": "默认费率（元）"
+    }
+  }
+}
