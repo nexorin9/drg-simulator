@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - <%= cityName %></title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      padding: 20px;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+      color: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+    .header h1 { font-size: 24px; margin-bottom: 8px; }
+    .header .subtitle { opacity: 0.9; font-size: 14px; }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1890ff;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .patient-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .info-label { font-size: 12px; color: #999; }
+    .info-value { font-size: 14px; font-weight: 500; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: #fafafa;
+      padding: 12px 8px;
+      text-align: left;
+      font-weight: 600;
+      color: #666;
+      border-bottom: 2px solid #e8e8e8;
+      position: sticky;
+      top: 0;
+    }
+    td {
+      padding: 12px 8px;
+      border-bottom: 1px solid #f0f0f0;
+      vertical-align: middle;
+    }
+    tr:hover { background: #fafafa; }
+    tr.best-row { background: #f6ffed; }
+    tr.best-row:hover { background: #e6fff0; }
+    tr.baseline-row { background: #fffbe6; }
+    tr.baseline-row:hover { background: #fff7cc; }
+    .drg-badge, .mdc-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .drg-badge { background: #e6f7ff; color: #1890ff; }
+    .mdc-badge { background: #f0f5ff; color: #597ef7; }
+    .payment-cell {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fa8c16;
+    }
+    .rank-percent { color: #999; font-size: 11px; }
+    .savings {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .savings.positive { color: #52c41a; }
+    .savings.negative { color: #ff4d4f; }
+    .baseline-tag {
+      background: #fff7e6;
+      color: #fa8c16;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .status-success { background: #f6ffed; color: #52c41a; }
+    .status-warning { background: #fff7e6; color: #fa8c16; }
+    .status-danger { background: #fff2f0; color: #ff4d4f; }
+    .status-info { background: #e6f7ff; color: #1890ff; }
+    .chart-container { height: 350px; }
+    .footer {
+      text-align: center;
+      color: #999;
+      font-size: 12px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #e8e8e8;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .summary-card {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .summary-card.best {
+      border: 2px solid #52c41a;
+    }
+    .summary-card h3 {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    .summary-card .value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #333;
+    }
+    .summary-card .detail {
+      font-size: 12px;
+      color: #999;
+      margin-top: 4px;
+    }
+    .best-indicator {
+      display: inline-block;
+      background: #52c41a;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      margin-left: 8px;
+    }
+    @media print {
+      body { background: white; }
+      .card { box-shadow: none; border: 1px solid #e8e8e8; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>&#128688; <%= title %></h1>
+      <div class="subtitle">&#x5730;&#x5E02;&#xFF1A;<%= cityName %> | &#x751F;&#x6210;&#x65F6;&#x95F4;&#xFF1A;<%= new Date().toLocaleString('zh-CN') %></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#128100; &#x60A3;&#x8005;&#x57FA;&#x672C;&#x4FE1;&#x606F;</div>
+      <div class="patient-info">
+        <div class="info-item">
+          <span class="info-label">&#x60E0;&#x8005;ID</span>
+          <span class="info-value"><%= patientInfo.patientId || '&#x672A;&#x63D0;&#x4F9B;' %></span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">&#x6027;&#x522B;</span>
+          <span class="info-value"><%= patientInfo.gender === 'M' ? '&#x7537;' : '&#x5973;' %></span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">&#x5E74;&#x9F84;</span>
+          <span class="info-value"><%= patientInfo.age %> &#x5C81;</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">&#x5165;&#x9662;&#x7C7B;&#x578B;</span>
+          <span class="info-value">
+            <%= patientInfo.admissionType === 'emergency' ? '&#x6025;&#x8BCA;' :
+                patientInfo.admissionType === 'urgent' ? '&#x6025;&#x75C7;' : '&#x9009;&#x671F;' %>
+          </span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">&#x4E3B;&#x8BCA;&#x65AD;</span>
+          <span class="info-value"><%= patientInfo.mainDiagnosis %></span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">&#x5176;&#x4ED6;&#x8BCA;&#x65AD;</span>
+          <span class="info-value"><%= patientInfo.secondaryDiagnoses.length > 0 ? patientInfo.secondaryDiagnoses.join('&#x3002;') : '&#x65E0;' %></span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">&#x624B;&#x672F;&#x64CD;&#x4F5C;</span>
+          <span class="info-value"><%= patientInfo.surgeries.length > 0 ? patientInfo.surgeries.join('&#x3002;') : '&#x65E0;' %></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h3>&#x1F4B0; &#x6700;&#x4F4E;&#x652F;&#x4ED8;&#x989D;</h3>
+        <div class="value" style="color: #52c41a;">&#xA5;<%= stats.minPayment %></div>
+        <div class="detail"><%= scenarios.find(s => s.payment === stats.minPayment)?.name || '' %></div>
+      </div>
+      <div class="summary-card">
+        <h3>&#x1F4C8; &#x5E73;&#x5747;&#x652F;&#x4ED8;&#x989D;</h3>
+        <div class="value">&#xA5;<%= stats.avgPayment %></div>
+        <div class="detail">&#x5171; <%= stats.scenarioCount %> &#x4E2A;&#x65B9;&#x6848;</div>
+      </div>
+      <div class="summary-card <%= bestIndex >= 0 && scenarios[bestIndex]?.savings > 0 ? 'best' : '' %>">
+        <h3>&#x1F3C6; &#x6700;&#x4F18;&#x65B9;&#x6848;</h3>
+        <div class="value"><%= scenarios[bestIndex]?.name || 'N/A' %></div>
+        <% if (scenarios[bestIndex]?.savings > 0) { %>
+          <span class="best-indicator">&#x63A8;&#x8350;</span>
+        <% } %>
+        <div class="detail"><%= scenarios[bestIndex] ? 'DRG: ' + scenarios[bestIndex].drgCode : '' %></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#x1F4CA; &#x65B9;&#x6848;&#x5BF9;&#x6BD4;&#x8BE6;&#x60C5;</div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>&#x65B9;&#x6848;&#x540D;&#x79F0;</th>
+              <th>&#x4E3B;&#x8BCA;&#x65AD;</th>
+              <th>&#x624B;&#x672F;&#x64CD;&#x4F5C;</th>
+              <th>DRG</th>
+              <th>MDC</th>
+              <th>&#x652F;&#x4ED8;&#x989D;</th>
+              <th>&#x7EC4;&#x5185;&#x6392;&#x540D;</th>
+              <th>&#x4E0E;&#x57FA;&#x7EBF;&#x5BF9;&#x6BD4;</th>
+              <th>&#x72B6;&#x6001;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% scenarios.forEach(function(s) { %>
+              <tr class="<%= s.index === bestIndex + 1 ? 'best-row' : '' %> <%= s.index === baselineIndex + 1 ? 'baseline-row' : '' %>">
+                <td><%= s.index %></td>
+                <td><strong><%= s.name %></strong></td>
+                <td><%= s.mainDiagnosis %></td>
+                <td><%= s.surgeries %></td>
+                <td><span class="drg-badge"><%= s.drgCode %></span> <%= s.drgName %></td>
+                <td><span class="mdc-badge"><%= s.mdcCode %></span></td>
+                <td class="payment-cell">&#xA5;<%= s.payment %></td>
+                <td><%= s.rank %>/<%= s.total %> <span class="rank-percent">(<%= s.rankPercent %>%)</span></td>
+                <td>
+                  <% if (s.savings !== null) { %>
+                    <span class="savings <%= parseFloat(s.savings) >= 0 ? 'positive' : 'negative' %>">
+                      <%= parseFloat(s.savings) >= 0 ? '+' : '' %>&#xA5;<%= s.savings %>
+                    </span>
+                  <% } else { %>
+                    <span class="baseline-tag">&#x57FA;&#x7EBF;</span>
+                  <% } %>
+                </td>
+                <td><span class="status-badge status-<%= s.status %>"><%= s.statusText %></span></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">&#x1F4C9; &#x652F;&#x4ED8;&#x989D;&#x5BF9;&#x6BD4;&#x56FE;</div>
+      <div id="chart" class="chart-container"></div>
+    </div>
+
+    <div class="footer">
+      DRG &#x5B9E;&#x65F6;&#x5206;&#x7EC4;&#x6A21;&#x62DF;&#x5668; | &#x4EC5;&#x4F9B;&#x4E34;&#x5E8A;&#x53C2;&#x8003;&#xFF0C;&#x5B9E;&#x9645;&#x5206;&#x7EC4;&#x4EE5;&#x533B;&#x4FDD;&#x7ED3;&#x7B97;&#x4E3A;&#x51C6;
+    </div>
+  </div>
+
+  <script>
+    const chart = echarts.init(document.getElementById('chart'));
+    const scenarioNames = <%- JSON.stringify(scenarios.map(s => s.name)) %>;
+    const payments = <%- JSON.stringify(scenarios.map(s => parseFloat(s.payment))) %>;
+    const bestIdx = <%= bestIndex %>;
+    const baselineIdx = <%= baselineIndex %>;
+
+    const barColors = scenarioNames.map((_, i) =>
+      i === bestIdx ? '#52c41a' : i === baselineIdx ? '#fa8c16' : '#1890ff'
+    );
+
+    const option = {
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        formatter: function(params) {
+          const data = params[0];
+          return '<strong>' + data.name + '</strong><br/>&#x652F;&#x4ED8;&#x989D;: &#xA5;' + data.value.toLocaleString();
+        }
+      },
+      grid: {
+        left: '3%',
+        right: '4%',
+        bottom: '3%',
+        containLabel: true
+      },
+      xAxis: {
+        type: 'category',
+        data: scenarioNames,
+        axisLabel: { interval: 0, rotate: 0, fontSize: 11 }
+      },
+      yAxis: {
+        type: 'value',
+        name: '&#x652F;&#x4ED8;&#x989D;&#xFF08;&#x5143;&#xFF09;',
+        axisLabel: {
+          formatter: function(value) {
+            return '&#xA5;' + value.toLocaleString();
+          }
+        }
+      },
+      series: [{
+        type: 'bar',
+        data: payments.map((p, i) => ({
+          value: p,
+          itemStyle: { color: barColors[i] }
+        })),
+        barWidth: '50%',
+        label: {
+          show: true,
+          position: 'top',
+          formatter: '&#xA5;{c}'
+        },
+        markLine: {
+          silent: true,
+          data: [{
+            type: 'average',
+            name: '&#x5E73;&#x5747;&#x503C;',
+            lineStyle: { color: '#999', type: 'dashed' },
+            label: { formatter: '&#x5747;&#x503C; &#xA5;{c}' }
+          }]
+        }
+      }],
+      animation: true
+    };
+
+    chart.setOption(option);
+    window.addEventListener('resize', function() { chart.resize(); });
+  </script>
+</body>
+</html>

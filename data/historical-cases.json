@@ -1,0 +1,824 @@
+[
+  {
+    "caseId": "H001",
+    "patientCase": {
+      "gender": "M",
+      "age": 65,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "I21.0", "name": "急性前壁心肌梗死", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "I10.0", "name": "高血压", "type": "diagnosis" }
+      ],
+      "surgeries": [],
+      "totalCost": 28000
+    },
+    "expectedDrg": "FF29",
+    "expectedAdrg": "FF2",
+    "notes": "急性心肌梗死伴高血压，无手术"
+  },
+  {
+    "caseId": "H002",
+    "patientCase": {
+      "gender": "F",
+      "age": 58,
+      "admissionType": "elective",
+      "mainDiagnosis": { "code": "K35.0", "name": "急性阑尾炎伴弥漫性腹膜炎", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "K65.0", "name": "腹膜炎", "type": "diagnosis" }
+      ],
+      "surgeries": [
+        { "code": "47.01", "name": "腹腔镜阑尾切除术", "type": "surgery" }
+      ],
+      "totalCost": 18500
+    },
+    "expectedDrg": "GC19",
+    "expectedAdrg": "GC1",
+    "notes": "阑尾炎伴腹膜炎，行阑尾切除术"
+  },
+  {
+    "caseId": "H003",
+    "patientCase": {
+      "gender": "M",
+      "age": 72,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "J18.9", "name": "肺炎", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "J44.1", "name": "慢性阻塞性肺病急性加重", "type": "diagnosis" },
+        { "code": "I10.0", "name": "高血压", "type": "diagnosis" }
+      ],
+      "surgeries": [],
+      "totalCost": 32000
+    },
+    "expectedDrg": "CB19",
+    "expectedAdrg": "CB1",
+    "notes": "肺炎伴 COPD 急性加重"
+  },
+  {
+    "caseId": "H004",
+    "patientCase": {
+      "gender": "F",
+      "age": 45,
+      "admissionType": "urgent",
+      "mainDiagnosis": { "code": "N18.3", "name": "慢性肾脏病5期", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "I10.0", "name": "高血压", "type": "diagnosis" },
+        { "code": "E11.6", "name": "糖尿病神经病变", "type": "diagnosis" }
+      ],
+      "surgeries": [
+        { "code": "38.95", "name": "血液透析导管置入", "type": "surgery" }
+      ],
+      "totalCost": 45000
+    },
+    "expectedDrg": "LJ19",
+    "expectedAdrg": "LJ1",
+    "notes": "慢性肾衰竭5期，伴高血压和糖尿病神经病变，行血液透析"
+  },
+  {
+    "caseId": "H005",
+    "patientCase": {
+      "gender": "M",
+      "age": 55,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "S72.0", "name": "股骨颈骨折", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "79.35", "name": "髋关节置换术", "type": "surgery" }
+      ],
+      "totalCost": 52000
+    },
+    "expectedDrg": "IF29",
+    "expectedAdrg": "IF2",
+    "notes": "股骨颈骨折，行髋关节置换术"
+  },
+  {
+    "caseId": "H006",
+    "patientCase": {
+      "gender": "M",
+      "age": 68,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "I63.9", "name": "脑梗死", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "I10.0", "name": "高血压", "type": "diagnosis" },
+        { "code": "E11.5", "name": "糖尿病性周围血管病变", "type": "diagnosis" }
+      ],
+      "surgeries": [],
+      "totalCost": 26000
+    },
+    "expectedDrg": "BR29",
+    "expectedAdrg": "BR2",
+    "notes": "脑梗死伴糖尿病周围血管病变"
+  },
+  {
+    "caseId": "H007",
+    "patientCase": {
+      "gender": "F",
+      "age": 35,
+      "admissionType": "elective",
+      "mainDiagnosis": { "code": "O80.0", "name": "单胎足月分娩", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 8500
+    },
+    "expectedDrg": "NU19",
+    "expectedAdrg": "NU1",
+    "notes": "正常分娩"
+  },
+  {
+    "caseId": "H008",
+    "patientCase": {
+      "gender": "M",
+      "age": 8,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "J18.9", "name": "肺炎", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 12000
+    },
+    "expectedDrg": "PZ19",
+    "expectedAdrg": "PZ1",
+    "notes": "小儿肺炎"
+  },
+  {
+    "caseId": "H009",
+    "patientCase": {
+      "gender": "F",
+      "age": 52,
+      "admissionType": "elective",
+      "mainDiagnosis": { "code": "D25.9", "name": "子宫肌瘤", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "68.41", "name": "腹腔镜子宫切除术", "type": "surgery" }
+      ],
+      "totalCost": 28000
+    },
+    "expectedDrg": "NJ29",
+    "expectedAdrg": "NJ2",
+    "notes": "子宫肌瘤行腹腔镜子宫切除术"
+  },
+  {
+    "caseId": "H010",
+    "patientCase": {
+      "gender": "M",
+      "age": 62,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "E11.9", "name": "2型糖尿病不伴并发症", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 15000
+    },
+    "expectedDrg": "KM19",
+    "expectedAdrg": "KM1",
+    "notes": "2型糖尿病常规治疗"
+  },
+  {
+    "caseId": "H011",
+    "patientCase": {
+      "gender": "M",
+      "age": 75,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "J44.1", "name": "慢性阻塞性肺病急性加重", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "I10.0", "name": "高血压", "type": "diagnosis" },
+        { "code": "J96.0", "name": "呼吸衰竭", "type": "diagnosis" }
+      ],
+      "surgeries": [
+        { "code": "96.04", "name": "气管插管", "type": "surgery" }
+      ],
+      "totalCost": 68000
+    },
+    "expectedDrg": "CB39",
+    "expectedAdrg": "CB3",
+    "notes": "COPD 急性加重伴呼吸衰竭，行气管插管"
+  },
+  {
+    "caseId": "H012",
+    "patientCase": {
+      "gender": "F",
+      "age": 28,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "K35.9", "name": "急性阑尾炎", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "47.09", "name": "阑尾切除术", "type": "surgery" }
+      ],
+      "totalCost": 14000
+    },
+    "expectedDrg": "GC19",
+    "expectedAdrg": "GC1",
+    "notes": "急性阑尾炎行阑尾切除术"
+  },
+  {
+    "caseId": "H013",
+    "patientCase": {
+      "gender": "M",
+      "age": 50,
+      "admissionType": "elective",
+      "mainDiagnosis": { "code": "C34.9", "name": "原发性支气管肺癌", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "32.41", "name": "肺叶切除术", "type": "surgery" }
+      ],
+      "totalCost": 85000
+    },
+    "expectedDrg": "EB19",
+    "expectedAdrg": "EB1",
+    "notes": "肺癌行肺叶切除术"
+  },
+  {
+    "caseId": "H014",
+    "patientCase": {
+      "gender": "F",
+      "age": 42,
+      "admissionType": "urgent",
+      "mainDiagnosis": { "code": "K76.0", "name": "脂肪肝", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "E11.9", "name": "2型糖尿病", "type": "diagnosis" }
+      ],
+      "surgeries": [],
+      "totalCost": 18000
+    },
+    "expectedDrg": "HJ19",
+    "expectedAdrg": "HJ1",
+    "notes": "脂肪肝伴糖尿病"
+  },
+  {
+    "caseId": "H015",
+    "patientCase": {
+      "gender": "M",
+      "age": 82,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "S06.5", "name": "创伤性硬膜下血肿", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "I10.0", "name": "高血压", "type": "diagnosis" }
+      ],
+      "surgeries": [
+        { "code": "01.31", "name": "颅内血肿清除术", "type": "surgery" }
+      ],
+      "totalCost": 95000
+    },
+    "expectedDrg": "BA29",
+    "expectedAdrg": "BA2",
+    "notes": "创伤性硬膜下血肿伴高血压，行血肿清除术"
+  },
+  {
+    "caseId": "H016",
+    "patientCase": {
+      "gender": "M",
+      "age": 45,
+      "admissionType": "elective",
+      "mainDiagnosis": { "code": "M54.5", "name": "腰痛", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 8000
+    },
+    "expectedDrg": "IW19",
+    "expectedAdrg": "IW1",
+    "notes": "单纯腰痛"
+  },
+  {
+    "caseId": "H017",
+    "patientCase": {
+      "gender": "F",
+      "age": 55,
+      "admissionType": "urgent",
+      "mainDiagnosis": { "code": "K70.3", "name": "酒精性肝硬化", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "I10.0", "name": "高血压", "type": "diagnosis" },
+        { "code": "K76.6", "name": "门脉高压", "type": "diagnosis" }
+      ],
+      "surgeries": [],
+      "totalCost": 38000
+    },
+    "expectedDrg": "HZ19",
+    "expectedAdrg": "HZ1",
+    "notes": "酒精性肝硬化伴门脉高压"
+  },
+  {
+    "caseId": "H018",
+    "patientCase": {
+      "gender": "M",
+      "age": 33,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "A41.9", "name": "脓毒症", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "N17.9", "name": "急性肾损伤", "type": "diagnosis" }
+      ],
+      "surgeries": [],
+      "totalCost": 78000
+    },
+    "expectedDrg": "YB29",
+    "expectedAdrg": "YB2",
+    "notes": "脓毒症伴急性肾损伤"
+  },
+  {
+    "caseId": "H019",
+    "patientCase": {
+      "gender": "F",
+      "age": 38,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "O03.9", "name": "自然流产", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 6500
+    },
+    "expectedDrg": "NX19",
+    "expectedAdrg": "NX1",
+    "notes": "自然流产"
+  },
+  {
+    "caseId": "H020",
+    "patientCase": {
+      "gender": "M",
+      "age": 70,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "I50.0", "name": "充血性心力衰竭", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "I25.1", "name": "动脉粥样硬化性心脏病", "type": "diagnosis" },
+        { "code": "E11.6", "name": "糖尿病神经病变", "type": "diagnosis" }
+      ],
+      "surgeries": [],
+      "totalCost": 42000
+    },
+    "expectedDrg": "FM29",
+    "expectedAdrg": "FM2",
+    "notes": "充血性心力衰竭伴糖尿病神经病变"
+  },
+  {
+    "caseId": "H021",
+    "patientCase": {
+      "gender": "M",
+      "age": 58,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "J45.9", "name": "哮喘", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 14000
+    },
+    "expectedDrg": "CC19",
+    "expectedAdrg": "CC1",
+    "notes": "哮喘发作"
+  },
+  {
+    "caseId": "H022",
+    "patientCase": {
+      "gender": "F",
+      "age": 63,
+      "admissionType": "elective",
+      "mainDiagnosis": { "code": "E03.9", "name": "甲状腺功能减退症", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 12000
+    },
+    "expectedDrg": "KT19",
+    "expectedAdrg": "KT1",
+    "notes": "甲状腺功能减退"
+  },
+  {
+    "caseId": "H023",
+    "patientCase": {
+      "gender": "M",
+      "age": 48,
+      "admissionType": "urgent",
+      "mainDiagnosis": { "code": "R10.9", "name": "腹痛", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 11000
+    },
+    "expectedDrg": "IW29",
+    "expectedAdrg": "IW2",
+    "notes": "腹痛待查"
+  },
+  {
+    "caseId": "H024",
+    "patientCase": {
+      "gender": "F",
+      "age": 29,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "O60.1", "name": "早产", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 22000
+    },
+    "expectedDrg": "RD19",
+    "expectedAdrg": "RD1",
+    "notes": "早产分娩"
+  },
+  {
+    "caseId": "H025",
+    "patientCase": {
+      "gender": "M",
+      "age": 5,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "J03.9", "name": "急性扁桃体炎", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 5500
+    },
+    "expectedDrg": "PZ29",
+    "expectedAdrg": "PZ2",
+    "notes": "小儿急性扁桃体炎"
+  },
+  {
+    "caseId": "H026",
+    "patientCase": {
+      "gender": "F",
+      "age": 47,
+      "admissionType": "urgent",
+      "mainDiagnosis": { "code": "N39.0", "name": "尿路感染", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 13000
+    },
+    "expectedDrg": "LQ19",
+    "expectedAdrg": "LQ1",
+    "notes": "尿路感染"
+  },
+  {
+    "caseId": "H027",
+    "patientCase": {
+      "gender": "M",
+      "age": 60,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "G40.9", "name": "癫痫", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 16000
+    },
+    "expectedDrg": "BZ19",
+    "expectedAdrg": "BZ1",
+    "notes": "癫痫发作"
+  },
+  {
+    "caseId": "H028",
+    "patientCase": {
+      "gender": "F",
+      "age": 76,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "M80.0", "name": "老年性骨质疏松伴病理性骨折", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "79.21", "name": "骨折闭合复位内固定术", "type": "surgery" }
+      ],
+      "totalCost": 48000
+    },
+    "expectedDrg": "IF39",
+    "expectedAdrg": "IF3",
+    "notes": "骨质疏松伴病理性骨折，行内固定术"
+  },
+  {
+    "caseId": "H029",
+    "patientCase": {
+      "gender": "M",
+      "age": 52,
+      "admissionType": "elective",
+      "mainDiagnosis": { "code": "K29.5", "name": "慢性胃炎", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 9500
+    },
+    "expectedDrg": "HN19",
+    "expectedAdrg": "HN1",
+    "notes": "慢性胃炎"
+  },
+  {
+    "caseId": "H030",
+    "patientCase": {
+      "gender": "F",
+      "age": 30,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "O14.9", "name": "子痫前期", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 18000
+    },
+    "expectedDrg": "RB19",
+    "expectedAdrg": "RB1",
+    "notes": "子痫前期"
+  },
+  {
+    "caseId": "H031",
+    "patientCase": {
+      "gender": "M",
+      "age": 56,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "S42.3", "name": "肱骨上端骨折", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "79.11", "name": "骨折闭合复位", "type": "surgery" }
+      ],
+      "totalCost": 25000
+    },
+    "expectedDrg": "IF19",
+    "expectedAdrg": "IF1",
+    "notes": "肱骨上端骨折行闭合复位"
+  },
+  {
+    "caseId": "H032",
+    "patientCase": {
+      "gender": "F",
+      "age": 41,
+      "admissionType": "urgent",
+      "mainDiagnosis": { "code": "L40.9", "name": "银屑病", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 14000
+    },
+    "expectedDrg": "JX19",
+    "expectedAdrg": "JX1",
+    "notes": "银屑病"
+  },
+  {
+    "caseId": "H033",
+    "patientCase": {
+      "gender": "M",
+      "age": 67,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "I48.9", "name": "心房颤动", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "I10.0", "name": "高血压", "type": "diagnosis" }
+      ],
+      "surgeries": [],
+      "totalCost": 22000
+    },
+    "expectedDrg": "FF39",
+    "expectedAdrg": "FF3",
+    "notes": "心房颤动伴高血压"
+  },
+  {
+    "caseId": "H034",
+    "patientCase": {
+      "gender": "F",
+      "age": 25,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "K80.2", "name": "胆囊结石伴急性胆囊炎", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "51.23", "name": "腹腔镜胆囊切除术", "type": "surgery" }
+      ],
+      "totalCost": 24000
+    },
+    "expectedDrg": "HJ29",
+    "expectedAdrg": "HJ2",
+    "notes": "胆囊结石伴急性胆囊炎，行腹腔镜胆囊切除术"
+  },
+  {
+    "caseId": "H035",
+    "patientCase": {
+      "gender": "M",
+      "age": 78,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "J96.0", "name": "呼吸衰竭", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "J44.1", "name": "慢性阻塞性肺病急性加重", "type": "diagnosis" }
+      ],
+      "surgeries": [],
+      "totalCost": 55000
+    },
+    "expectedDrg": "CB49",
+    "expectedAdrg": "CB4",
+    "notes": "COPD 急性加重伴呼吸衰竭"
+  },
+  {
+    "caseId": "H036",
+    "patientCase": {
+      "gender": "F",
+      "age": 54,
+      "admissionType": "elective",
+      "mainDiagnosis": { "code": "E04.9", "name": "结节性甲状腺肿", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "06.39", "name": "甲状腺部分切除术", "type": "surgery" }
+      ],
+      "totalCost": 21000
+    },
+    "expectedDrg": "KJ19",
+    "expectedAdrg": "KJ1",
+    "notes": "结节性甲状腺肿行甲状腺部分切除术"
+  },
+  {
+    "caseId": "H037",
+    "patientCase": {
+      "gender": "M",
+      "age": 36,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "B15.9", "name": "甲型病毒性肝炎", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 18000
+    },
+    "expectedDrg": "YH19",
+    "expectedAdrg": "YH1",
+    "notes": "甲型病毒性肝炎"
+  },
+  {
+    "caseId": "H038",
+    "patientCase": {
+      "gender": "F",
+      "age": 72,
+      "admissionType": "urgent",
+      "mainDiagnosis": { "code": "I70.9", "name": "动脉粥样硬化", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "E11.9", "name": "2型糖尿病", "type": "diagnosis" }
+      ],
+      "surgeries": [],
+      "totalCost": 28000
+    },
+    "expectedDrg": "FM39",
+    "expectedAdrg": "FM3",
+    "notes": "动脉粥样硬化伴糖尿病"
+  },
+  {
+    "caseId": "H039",
+    "patientCase": {
+      "gender": "M",
+      "age": 23,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "S93.4", "name": "踝关节扭伤", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 4500
+    },
+    "expectedDrg": "IZ19",
+    "expectedAdrg": "IZ1",
+    "notes": "踝关节扭伤"
+  },
+  {
+    "caseId": "H040",
+    "patientCase": {
+      "gender": "F",
+      "age": 39,
+      "admissionType": "urgent",
+      "mainDiagnosis": { "code": "N83.0", "name": "卵巢囊肿", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "65.25", "name": "腹腔镜卵巢囊肿切除术", "type": "surgery" }
+      ],
+      "totalCost": 22000
+    },
+    "expectedDrg": "NJ19",
+    "expectedAdrg": "NJ1",
+    "notes": "卵巢囊肿行腹腔镜切除术"
+  },
+  {
+    "caseId": "H041",
+    "patientCase": {
+      "gender": "M",
+      "age": 59,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "I64.0", "name": "脑卒中", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 38000
+    },
+    "expectedDrg": "BR39",
+    "expectedAdrg": "BR3",
+    "notes": "脑卒中"
+  },
+  {
+    "caseId": "H042",
+    "patientCase": {
+      "gender": "F",
+      "age": 34,
+      "admissionType": "elective",
+      "mainDiagnosis": { "code": "K63.5", "name": "结肠息肉", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "45.42", "name": "结肠息肉内镜下切除术", "type": "surgery" }
+      ],
+      "totalCost": 16000
+    },
+    "expectedDrg": "I9Z19",
+    "expectedAdrg": "I9Z1",
+    "notes": "结肠息肉行内镜下切除术"
+  },
+  {
+    "caseId": "H043",
+    "patientCase": {
+      "gender": "M",
+      "age": 71,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "J85.1", "name": "肺炎旁胸腔积液", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "J18.9", "name": "肺炎", "type": "diagnosis" }
+      ],
+      "surgeries": [],
+      "totalCost": 32000
+    },
+    "expectedDrg": "CB29",
+    "expectedAdrg": "CB2",
+    "notes": "肺炎伴胸腔积液"
+  },
+  {
+    "caseId": "H044",
+    "patientCase": {
+      "gender": "F",
+      "age": 21,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "O00.9", "name": "异位妊娠", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "66.01", "name": "腹腔镜输卵管切除术", "type": "surgery" }
+      ],
+      "totalCost": 18000
+    },
+    "expectedDrg": "NZ19",
+    "expectedAdrg": "NZ1",
+    "notes": "异位妊娠行输卵管切除术"
+  },
+  {
+    "caseId": "H045",
+    "patientCase": {
+      "gender": "M",
+      "age": 49,
+      "admissionType": "urgent",
+      "mainDiagnosis": { "code": "F32.9", "name": "抑郁症", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 20000
+    },
+    "expectedDrg": "XR19",
+    "expectedAdrg": "XR2",
+    "notes": "抑郁症住院治疗"
+  },
+  {
+    "caseId": "H046",
+    "patientCase": {
+      "gender": "M",
+      "age": 66,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "C18.9", "name": "结肠癌", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "45.73", "name": "根治性结肠切除术", "type": "surgery" }
+      ],
+      "totalCost": 95000
+    },
+    "expectedDrg": "GZ19",
+    "expectedAdrg": "GZ1",
+    "notes": "结肠癌行根治性切除术"
+  },
+  {
+    "caseId": "H047",
+    "patientCase": {
+      "gender": "F",
+      "age": 31,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "O36.3", "name": "产前出血", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 15000
+    },
+    "expectedDrg": "RD29",
+    "expectedAdrg": "RD2",
+    "notes": "产前出血"
+  },
+  {
+    "caseId": "H048",
+    "patientCase": {
+      "gender": "M",
+      "age": 44,
+      "admissionType": "elective",
+      "mainDiagnosis": { "code": "M51.9", "name": "椎间盘疾病", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "03.09", "name": "椎间盘切除术", "type": "surgery" }
+      ],
+      "totalCost": 38000
+    },
+    "expectedDrg": "IB29",
+    "expectedAdrg": "IB2",
+    "notes": "椎间盘疾病行椎间盘切除术"
+  },
+  {
+    "caseId": "H049",
+    "patientCase": {
+      "gender": "F",
+      "age": 68,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "S62.5", "name": "腕部骨折", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "79.13", "name": "腕骨骨折闭合复位", "type": "surgery" }
+      ],
+      "totalCost": 14000
+    },
+    "expectedDrg": "IZ29",
+    "expectedAdrg": "IZ2",
+    "notes": "腕部骨折行闭合复位"
+  },
+  {
+    "caseId": "H050",
+    "patientCase": {
+      "gender": "M",
+      "age": 57,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "K85.9", "name": "急性胰腺炎", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [],
+      "totalCost": 28000
+    },
+    "expectedDrg": "HT19",
+    "expectedAdrg": "HT1",
+    "notes": "急性胰腺炎"
+  }
+]

@@ -1,230 +1,230 @@
-# DRG Diagnosis Selection Real-Time Grouping Simulator
+# DRG Real-Time Grouping Simulator
 
-Helping clinical doctors simulate DRG grouping results and medical insurance income differences for different primary and secondary diagnosis combinations in real-time when filling in diagnoses.
+> Embed a "What-if" DRG grouping simulation engine in the physician workstation. Input the current diagnosis + surgical procedure combination to instantly output "estimated grouping + payment amount + in-group ranking," assisting in clinical pathway optimization.
 
 ## Project Overview
 
-Based on CN-DRG/CHS-DRG rules, supports diagnosis combination comparison, outputting grouping results, weights, and estimated income. This tool is designed to assist clinical doctors in quickly understanding the impact of different diagnosis combinations on DRG grouping during daily diagnosis entry, enabling more reasonable diagnosis selection.
+This tool helps physicians see the impact of clinical decisions on DRG results without actually placing orders. By entering a patient's diagnosis and surgical procedure combinations, it simulates DRG grouping results, estimated payment amounts, and in-group rankings in real time, providing data support for clinical pathway optimization.
 
-## Features
+## Core Features
 
-- **Real-time Grouping Simulation**: Enter primary diagnosis, secondary diagnoses, and procedures to get DRG grouping results instantly
-- **Multi-combination Comparison**: Supports comparing income differences across multiple diagnosis combinations simultaneously
-- **Diagnosis Search**: Supports fuzzy search by ICD-10 diagnosis codes and names
-- **Procedure Matching**: Supports fuzzy search by ICD-9-CM-3 procedure codes and names
-- **CC/MCC Judgment**: Automatically determines if secondary diagnoses are significant complications or major complications
-- **Weight & Rate Calculation**: Calculates estimated medical insurance income based on grouping results
+- **What-if Grouping Simulation**: Enter diagnosis + surgical combinations to get real-time DRG grouping results
+- **Multi-Scenario Comparison**: Support simultaneous simulation of multiple clinical scenarios for intuitive comparison
+- **Payment Estimation**: Calculate estimated patient/insurance payment amounts based on local DRG payment standards
+- **In-Group Ranking Analysis**: Display distribution of cases in the same group to help understand cost reasonableness
+- **CLI Interface**: Command-line tool for convenient operation
+- **HTML Visualization Report**: Generate attractive simulation result cards for sharing
 
-## Technical Architecture
+## Tech Stack
 
-- **Backend**: Python + FastAPI
-- **CLI Tool**: Typer + Rich
-- **Data**: JSON-format DRG rule data
-- **Frontend**: Vanilla HTML/CSS/JavaScript
-
-## Installation
-
-```bash
-# Clone the project
-cd drg-simulator
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
-## Usage
-
-### CLI Tool
-
-```bash
-# View help
-python -m src.cli --help
-
-# Simulate grouping (primary diagnosis + secondary diagnoses + procedure)
-python -m src.cli simulate --main I21.0 -s I10,I25.1 -p 36.06
-
-# List MDCs
-python -m src.cli list-mdcs
-
-# List ADRGs under a specific MDC
-python -m src.cli list-adrgs --mdc 01
-
-# List DRGs under a specific ADRG
-python -m src.cli list-drgs --adrg ES31
-
-# Search diagnoses (supports ICD-10 code or name fuzzy search)
-python -m src.cli search --query 急性心梗
-python -m src.cli search --query I21
-
-# Search procedures (supports ICD-9-CM-3 code or name fuzzy search)
-python -m src.cli search --type procedure --query 支架
-python -m src.cli search -t procedure -q 36.06
-
-# Compare multiple diagnosis combinations (use | to separate combinations)
-# Format: primary_diagnosis[,secondary_diagnosis...][;procedure...]
-python -m src.cli compare -c "I21.0;I10|I21.0;I10,E11.9"
-
-# Compare with procedures
-python -m src.cli compare -c "I21.0;I10;36.06|I21.0;I10;36.07"
-
-# JSON output (for program processing)
-python -m src.cli simulate --main I21.0 --json
-python -m src.cli list-mdcs --json
-```
-
-### Web Interface
-
-```bash
-# Start the service
-uvicorn src.web:app --reload --port 8000
-
-# Visit http://localhost:8000
-```
-
-Web interface supports:
-- Diagnosis search and selection (ICD-10 code/name fuzzy search)
-- Secondary diagnosis multi-select (add/remove)
-- Procedure multi-select
-- Real-time grouping simulation
-- Multi-combination comparison mode
-
-### API
-
-```bash
-# Single grouping simulation
-curl -X POST http://localhost:8000/api/v1/simulate \
-  -H "Content-Type: application/json" \
-  -d '{
-    "main_diagnosis": {"code": "I21.0", "name": "急性心肌梗塞"},
-    "secondary_diagnoses": [
-      {"code": "I10", "name": "高血压"},
-      {"code": "I25.1", "name": "动脉粥样硬化性心脏病"}
-    ],
-    "procedures": [
-      {"code": "36.06", "name": "冠脉支架植入"}
-    ]
-  }'
-
-# Multi-combination comparison
-curl -X POST http://localhost:8000/api/v1/compare \
-  -H "Content-Type: application/json" \
-  -d '{
-    "combinations": [
-      {
-        "id": " combo1",
-        "main_diagnosis": {"code": "I21.0", "name": "急性心肌梗塞"},
-        "secondary_diagnoses": [{"code": "I10", "name": "高血压"}],
-        "procedures": []
-      },
-      {
-        "id": "combo2",
-        "main_diagnosis": {"code": "I21.0", "name": "急性心肌梗塞"},
-        "secondary_diagnoses": [
-          {"code": "I10", "name": "高血压"},
-          {"code": "E11.9", "name": "2型糖尿病"}
-        ],
-        "procedures": []
-      }
-    ]
-  }'
-
-# List MDCs
-curl http://localhost:8000/api/v1/mdcs
-
-# List ADRGs under a specific MDC
-curl http://localhost:8000/api/v1/adrgs/MDC01
-
-# List DRGs under a specific ADRG
-curl http://localhost:8000/api/v1/drgs/ES31
-
-# Diagnosis fuzzy search
-curl "http://localhost:8000/api/v1/diagnoses/search?q=心梗"
-
-# Procedure fuzzy search
-curl "http://localhost:8000/api/v1/procedures/search?q=支架"
-```
-
-## FAQ
-
-**Q: The grouping result doesn't match the actual medical insurance settlement result?**
-A: This tool uses simplified DRG rule data for demonstration and auxiliary understanding of DRG grouping logic. Actual DRG grouping rules should be based on the latest policies published by the local medical insurance department. Grouping results are for reference only.
-
-**Q: How to determine the primary diagnosis code?**
-A: The primary diagnosis should be the disease that has the greatest impact on this hospitalization cost and requires the main treatment. According to medical insurance regulations, the primary diagnosis is generally the disease or condition that caused the patient's main reason for hospitalization.
-
-**Q: What's the difference between CC and MCC?**
-A: CC (Complication or Comorbidity) is a complication or comorbidity, while MCC (Major CC) is a major complication or comorbidity. MCC has a greater impact on DRG grouping weight and may lead to entering a higher-cost DRG group.
-
-**Q: Why did the estimated income decrease after adding a secondary diagnosis?**
-A: Some secondary diagnosis combinations may lead to entering a different but lower-weight DRG group, or trigger MCC rules causing regrouping. It is recommended to use the comparison function to analyze specific differences.
-
-**Q: Which regions' DRG rules are supported?**
-A: The current version is designed based on CN-DRG/CHS-DRG general rules, supporting rule adaptation for DRG payment reforms in various provinces and cities. Actual rules may vary by region and require updating the rule data in the data/ directory.
-
-**Q: CLI tool won't start, showing module not found?**
-A: Ensure you are executing from the project root directory and have installed dependencies from requirements.txt. Try: `pip install -r requirements.txt`
-
-**Q: Can't access the web interface?**
-A: Check if the uvicorn service is started: `uvicorn src.web:app --reload --port 8000`. Confirm that port 8000 is not occupied by other programs.
-
-## Data Description
-
-This project contains simplified DRG rule data for demonstration and auxiliary understanding of DRG grouping logic. Actual DRG grouping rules are subject to the local medical insurance department's published standards.
-
-### MDC (Major Diagnostic Category)
-
-- MDC 01: Nervous System Diseases
-- MDC 05: Circulatory System Diseases
-- MDC 06: Digestive System Diseases
-- MDC 08: Musculoskeletal System Diseases
-- MDC 14: Pregnancy & Childbirth
-
-### Terminology
-
-- **MDC**: Major Diagnostic Category
-- **ADRG**: Adjacent DRG
-- **DRG**: Diagnosis Related Group
-- **CC**: Complication or Comorbidity
-- **MCC**: Major CC
+- **Runtime**: Node.js
+- **Language**: TypeScript
+- **Data Processing**: xlsx, csv-parser
+- **Rule Engine**: json-logic
+- **Template Engine**: EJS
+- **Terminal Beautification**: chalk, ora
 
 ## Directory Structure
 
 ```
 drg-simulator/
-├── README.md
-├── requirements.txt
+├── data/                  # Data files directory
+│   ├── adrg-rules-sample.csv    # ADRG rule representation samples
+│   ├── drg-payment-standards-sample.csv  # DRG payment standards samples
+│   ├── test-cases.json         # Test cases
+│   └── historical-cases.json  # Historical data (for backtesting)
+├── templates/             # HTML templates directory
+│   └── simulator-card.ejs      # Simulation result card template
+├── src/                   # Source code directory
+│   ├── types/             # Type definitions
+│   ├── classifiers/       # MDC/prior grouping classifiers
+│   ├── loaders/           # Data loaders
+│   ├── engines/           # Grouping engine
+│   ├── cli/               # CLI tool
+│   └── generators/        # Report generator
 ├── .gitignore
-├── buymeacoffee.png
-├── src/
-│   ├── __init__.py
-│   ├── engine.py        # Core grouping engine
-│   ├── rules_loader.py  # Rule data loader
-│   ├── diagnosis_matcher.py   # Diagnosis matching
-│   ├── procedure_matcher.py   # Procedure matching
-│   ├── cc_mcc_judge.py  # CC/MCC judgment
-│   ├── result_formatter.py    # Result formatter
-│   ├── comparator.py    # Comparison analysis
-│   ├── cli.py           # CLI tool
-│   └── web.py           # Web service
-├── data/
-│   ├── mdc_schema.json
-│   ├── adrg_schema.json
-│   ├── drg_schema.json
-│   └── procedure_mapping.json
-├── static/
-│   ├── index.html
-│   ├── style.css
-│   └── app.js
-└── tests/
-    ├── test_rules_loader.py
-    ├── test_diagnosis_matcher.py
-    ├── test_procedure_matcher.py
-    ├── test_cc_mcc_judge.py
-    ├── test_engine.py
-    ├── test_result_formatter.py
-    └── test_comparator.py
+├── .env.example
+├── package.json
+├── tsconfig.json
+└── README.md
 ```
+
+## Quick Start
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Build Project
+
+```bash
+npm run build
+```
+
+### Run CLI
+
+```bash
+# Interactive mode
+npm run cli
+
+# Non-interactive mode (specify parameters)
+npm run cli -- --diagnosis J18.901 --operations 31.1xxx
+```
+
+### Generate HTML Report
+
+```bash
+npm run cli -- --html --output report.html
+```
+
+## Usage Example
+
+```
+$ npm run cli
+
+? Please enter the primary diagnosis code (e.g., J18.901): J18.901
+? Please enter surgical procedure codes (e.g., 31.1xxx, multiple separated by commas): 31.1xxx
+? Please select the payment standard city: Hangzhou
+
+Simulating DRG grouping...
+
+✓ Estimated grouping: ES31 (Respiratory system infection/inflammation, with surgical procedure)
+✓ Payment amount: ¥12,450 (Hangzhou DRG standard)
+✓ In-group ranking: 45th percentile (cost slightly below group average)
+
+Suggestion: Current scenario cost is within reasonable range, consider optimizing postoperative medication plan for further cost control.
+```
+
+## Data Specification
+
+### ADRG Rule Table Format
+
+```csv
+mdc_code,adrg_code,adrg_name,diagnosis_codes,operation_codes,other_conditions
+AB,AB11,Congenital heart disease,Q24.901,38.95,age<=30
+...
+```
+
+### DRG Payment Standard Format
+
+```csv
+drg_code, city, payment_amount, case_type
+AB11,杭州市,15600,Adults
+AB11,北京市,16800,Adults
+...
+```
+
+## CLI Commands
+
+| Command | Description |
+|---------|-------------|
+| `npm run cli` | Start interactive CLI |
+| `npm run cli -- --help` | Show help information |
+| `npm run cli -- --diagnosis <code> --operations <codes>` | Non-interactive simulation |
+| `npm run cli -- --html --output <file>` | Generate HTML report |
+| `npm run cli -- --backtest` | Run backtest validation |
+
+## HTML Report Interpretation Guide
+
+The generated HTML report contains the following sections:
+
+### Patient Basic Information Area
+- Displays patient gender, age, admission type, primary diagnosis, other diagnoses, and surgical procedures
+- Allows quick verification of whether the simulated case information is correct
+
+### Summary Card Area
+- **Minimum Payment**: The best payment amount among all scenarios
+- **Average Payment**: The average of all scenarios
+- **Optimal Scenario**: The recommended scenario after comprehensive evaluation (highlighted in green)
+
+### Scenario Comparison Details Table
+| Field | Description |
+|-------|-------------|
+| # | Scenario number |
+| Scenario Name | User-defined scenario name |
+| Primary Diagnosis | ICD-10 code and name |
+| Surgical Procedure | ICD-9-CM-3 code and name |
+| DRG | Diagnosis Related Group code and name |
+| MDC | Major Diagnostic Category code |
+| Payment Amount | Estimated DRG payment amount (CNY) |
+| In-Group Ranking | Ranking within the same group / total cases (percentage) |
+| vs Baseline | Savings/overspend compared to the first scenario |
+| Status | Grouping success/failure, savings/overspend status |
+
+### Payment Comparison Chart
+- ECharts bar chart for intuitive display of cost differences across scenarios
+- Green bars indicate the optimal scenario, orange indicates the baseline, blue indicates other scenarios
+- Dashed lines indicate the average value
+
+## Backtest Validation Method
+
+Backtest validation is used to evaluate the simulator's grouping accuracy on historical cases.
+
+### Run Backtest
+
+```bash
+# Use built-in test data
+npm test
+
+# Or run backtest manually
+node -e "
+const { BacktestValidator } = require('./dist/validators/BacktestValidator');
+const { DrgGrouper } = require('./dist/classifiers/DrgGrouper');
+
+async function run() {
+  const grouper = new DrgGrouper({ dataPath: './data', cityCode: 'FZS' });
+  await grouper.initialize('adrg-rules-sample.csv', 'drg-payment-standards-sample.csv');
+  const validator = new BacktestValidator(grouper);
+  const cases = require('./data/historical-cases.json');
+  const result = await validator.runBacktest(cases);
+  console.log(validator.formatAsReport(result));
+}
+run();
+"
+```
+
+### Backtest Report Interpretation
+
+The backtest report outputs the following metrics:
+
+- **Total Cases**: Total number of historical cases tested
+- **Matched Cases**: Number of cases successfully matched to DRG
+- **Accuracy**: Matched cases / total cases (percentage)
+- **Pass Status**: Accuracy ≥ 85% is considered passing
+
+### Error Analysis
+
+If accuracy does not meet the standard, the report lists typical error cases:
+
+- **Expected DRG**: The DRG code originally expected for the historical case
+- **Actual DRG**: The DRG code actually grouped by the simulator
+- **Error Type**: The specific reason for the mismatch
+- **Description**: Detailed difference description
+
+### Notes
+
+- Backtest accuracy is limited by the sample rule table (23 ADRG rules)
+- A more complete DRG rule database is required in production environments
+- Some historical cases may fail to match due to missing surgical procedures (which complies with DRG grouping rules)
 
 ## Disclaimer
 
-This tool is for auxiliary reference only and cannot replace professional medical judgment. Actual DRG grouping results are subject to the final review by the local medical insurance agency. Any consequential decisions made using this tool are the sole responsibility of the user.
+This tool is for simulation reference only. Actual DRG grouping results are subject to the official medical insurance system. Simulation results do not constitute clinical decision-making basis.
+
+---
+
+## Support the Author
+
+If you find this project helpful, feel free to buy me a coffee! ☕
+
+![Buy Me a Coffee](buymeacoffee.png)
+
+**Buy me a coffee (crypto)**
+
+| Chain | Address |
+|-------|---------|
+| BTC | `bc1qc0f5tv577z7yt59tw8sqaq3tey98xehy32frzd` |
+| ETH / USDT | `0x3b7b6c47491e4778157f0756102f134d05070704` |
+| SOL | `6Xuk373zc6x6XWcAAuqvbWW92zabJdCmN3CSwpsVM6sd` |

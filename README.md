@@ -1,233 +1,217 @@
-# DRG诊断选择实时分组模拟器
+# DRG 实时分组模拟器
 
-帮助临床医生在填写诊断时，实时模拟不同主次诊断组合的DRG分组结果和医保收入差异。
+> 在医生工作站嵌入「What-if」DRG 分组模拟引擎。输入当前诊断+手术操作组合，实时输出「预计入组+支付额+组内排位」，辅助优化临床路径。
 
 ## 项目简介
 
-基于CN-DRG/CHS-DRG规则，支持诊断组合对比，输出分组结果、权重和预估收入。本工具旨在辅助临床医生在日常诊断填写过程中，快速了解不同诊断组合对DRG分组的影响，从而做出更合理的诊断选择。
+本工具帮助医生在不开医嘱的前提下，看到临床决策对 DRG 结果的影响。通过输入患者诊断和手术操作组合，实时模拟 DRG 分组结果、预计支付金额及组内排位，为临床路径优化提供数据支撑。
 
-## 功能特性
+## 核心功能
 
-- **实时分组模拟**：输入主诊断、次诊断和手术操作，实时返回DRG分组结果
-- **多组合对比**：支持同时对比多个诊断组合的收入差异
-- **诊断搜索**：支持ICD-10诊断编码和名称的模糊搜索
-- **手术操作匹配**：支持ICD-9-CM-3手术编码和名称的模糊搜索
-- **CC/MCC判断**：自动判断次诊断是否为重要并发症或主要并发症
-- **权重费率计算**：基于分组结果计算预估医保收入
+- **What-if 分组模拟**：输入诊断+手术组合，实时输出 DRG 分组结果
+- **多方案对比**：支持同时模拟多个临床方案，直观对比差异
+- **支付额预估**：基于各地市 DRG 支付标准，计算预计自付/统筹金额
+- **组内排位分析**：展示同组病例的分布情况，辅助理解费用合理性
+- **CLI 交互界面**：命令行工具，操作便捷
+- **HTML 可视化报告**：生成美观的模拟结果卡片，支持分享
 
-## 技术架构
+## 技术栈
 
-- **后端**：Python + FastAPI
-- **CLI工具**：Typer + Rich
-- **数据**：JSON格式的DRG规则数据
-- **前端**：原生HTML/CSS/JavaScript
-
-## 安装
-
-```bash
-# 克隆项目
-cd drg-simulator
-
-# 安装依赖
-pip install -r requirements.txt
-```
-
-## 使用方式
-
-### CLI工具
-
-```bash
-# 查看帮助
-python -m src.cli --help
-
-# 模拟分组（主诊断 + 次诊断 + 手术）
-python -m src.cli simulate --main I21.0 -s I10,I25.1 -p 36.06
-
-# 查询MDC列表
-python -m src.cli list-mdcs
-
-# 查询指定MDC下的ADRG
-python -m src.cli list-adrgs --mdc 01
-
-# 查询指定ADRG下的DRG
-python -m src.cli list-drgs --adrg ES31
-
-# 搜索诊断（支持ICD-10编码或名称模糊搜索）
-python -m src.cli search --query 急性心梗
-python -m src.cli search --query I21
-
-# 搜索手术操作（支持ICD-9-CM-3编码或名称模糊搜索）
-python -m src.cli search --type procedure --query 支架
-python -m src.cli search -t procedure -q 36.06
-
-# 对比多个诊断组合（用 | 分隔多个组合）
-# 格式：主诊断[,次诊断...][;手术...]
-python -m src.cli compare -c "I21.0;I10|I21.0;I10,E11.9"
-
-# 带手术操作的对比
-python -m src.cli compare -c "I21.0;I10;36.06|I21.0;I10;36.07"
-
-# JSON格式输出（便于程序处理）
-python -m src.cli simulate --main I21.0 --json
-python -m src.cli list-mdcs --json
-```
-
-### Web界面
-
-```bash
-# 启动服务
-uvicorn src.web:app --reload --port 8000
-
-# 访问 http://localhost:8000
-```
-
-Web界面支持：
-- 诊断搜索和选择（ICD-10编码/名称模糊搜索）
-- 次诊断多选（添加/删除）
-- 手术操作多选
-- 实时分组模拟
-- 多组合对比模式
-
-### API
-
-```bash
-# 单次分组模拟
-curl -X POST http://localhost:8000/api/v1/simulate \
-  -H "Content-Type: application/json" \
-  -d '{
-    "main_diagnosis": {"code": "I21.0", "name": "急性心肌梗塞"},
-    "secondary_diagnoses": [
-      {"code": "I10", "name": "高血压"},
-      {"code": "I25.1", "name": "动脉粥样硬化性心脏病"}
-    ],
-    "procedures": [
-      {"code": "36.06", "name": "冠脉支架植入"}
-    ]
-  }'
-
-# 多组合对比
-curl -X POST http://localhost:8000/api/v1/compare \
-  -H "Content-Type: application/json" \
-  -d '{
-    "combinations": [
-      {
-        "id": " combo1",
-        "main_diagnosis": {"code": "I21.0", "name": "急性心肌梗塞"},
-        "secondary_diagnoses": [{"code": "I10", "name": "高血压"}],
-        "procedures": []
-      },
-      {
-        "id": "combo2",
-        "main_diagnosis": {"code": "I21.0", "name": "急性心肌梗塞"},
-        "secondary_diagnoses": [
-          {"code": "I10", "name": "高血压"},
-          {"code": "E11.9", "name": "2型糖尿病"}
-        ],
-        "procedures": []
-      }
-    ]
-  }'
-
-# 查询MDC列表
-curl http://localhost:8000/api/v1/mdcs
-
-# 查询指定MDC下的ADRG
-curl http://localhost:8000/api/v1/adrgs/MDC01
-
-# 查询指定ADRG下的DRG
-curl http://localhost:8000/api/v1/drgs/ES31
-
-# 诊断模糊搜索
-curl "http://localhost:8000/api/v1/diagnoses/search?q=心梗"
-
-# 手术操作模糊搜索
-curl "http://localhost:8000/api/v1/procedures/search?q=支架"
-```
-
-## 常见问题 FAQ
-
-**Q: 分组结果与实际医保结算结果不一致？**
-A: 本工具使用简化版DRG规则数据用于演示和辅助理解DRG分组逻辑。实际DRG分组规则以当地医保部门发布的最新政策为准，分组结果仅供参考。
-
-**Q: 如何确定主诊断编码？**
-A: 主诊断应选择对本次住院费用影响最大、需要主要治疗的疾病。按医保规定，主诊断一般是导致患者本次住院主要原因的疾病或情况。
-
-**Q: CC和MCC有什么区别？**
-A: CC（Complication or Comorbidity）是并发症或合并症，MCC（Major CC）是主要并发症或合并症。MCC对DRG分组权重影响更大，可能导致进入费用更高的DRG组。
-
-**Q: 为什么加了某个次诊断后预估收入反而下降？**
-A: 某些次诊断组合可能导致进入不同但权重更低的DRG组，或者触发了MCC规则导致重新分组。建议使用对比功能分析具体差异。
-
-**Q: 支持哪些地区的DRG规则？**
-A: 当前版本基于CN-DRG/CHS-DRG通用规则设计，支持各省市DRG付费改革后的规则适配。各地实际规则可能有差异，需要更新data/目录下的规则数据。
-
-**Q: CLI工具无法启动，提示模块找不到？**
-A: 确保在项目根目录执行，且已安装requirements.txt中的依赖。尝试：`pip install -r requirements.txt`
-
-**Q: Web界面无法访问？**
-A: 检查是否已启动uvicorn服务：`uvicorn src.web:app --reload --port 8000`。确认8000端口未被其他程序占用。
-
-## 数据说明
-
-本项目包含简化版的DRG规则数据，用于演示和辅助理解DRG分组逻辑。实际DRG分组规则以当地医保部门发布为准。
-
-### MDC（主要诊断大类）
-
-- MDC 01：神经系统疾病
-- MDC 05：循环系统疾病
-- MDC 06：消化系统疾病
-- MDC 08：骨骼系统疾病
-- MDC 14：妊娠分娩
-
-### 术语说明
-
-- **MDC**：Major Diagnostic Category，主要诊断分类
-- **ADRG**：Adjacent DRG，核心DRG组
-- **DRG**：Diagnosis Related Group，疾病诊断相关分组
-- **CC**：Complication or Comorbidity，并发症或合并症
-- **MCC**：Major CC，主要并发症或合并症
+- **运行时**：Node.js
+- **语言**：TypeScript
+- **数据处理**：xlsx, csv-parser
+- **规则引擎**：json-logic
+- **模板引擎**：EJS
+- **终端美化**：chalk, ora
 
 ## 目录结构
 
 ```
 drg-simulator/
-├── README.md
-├── requirements.txt
+├── data/                  # 数据文件目录
+│   ├── adrg-rules-sample.csv    # ADRG 规则表示例
+│   ├── drg-payment-standards-sample.csv  # DRG 支付标准示例
+│   ├── test-cases.json         # 测试用例
+│   └── historical-cases.json  # 历史数据（回测用）
+├── templates/             # HTML 模板目录
+│   └── simulator-card.ejs      # 模拟结果卡片模板
+├── src/                   # 源代码目录
+│   ├── types/             # 类型定义
+│   ├── classifiers/       # MDC/先期分组分类器
+│   ├── loaders/           # 数据加载器
+│   ├── engines/           # 分组引擎
+│   ├── cli/               # CLI 工具
+│   └── generators/        # 报告生成器
 ├── .gitignore
-├── buymeacoffee.png
-├── src/
-│   ├── __init__.py
-│   ├── engine.py        # 核心分组引擎
-│   ├── rules_loader.py  # 规则数据加载
-│   ├── diagnosis_matcher.py   # 诊断匹配
-│   ├── procedure_matcher.py   # 手术匹配
-│   ├── cc_mcc_judge.py  # CC/MCC判断
-│   ├── result_formatter.py    # 结果格式化
-│   ├── comparator.py    # 对比分析
-│   ├── cli.py           # CLI工具
-│   └── web.py           # Web服务
-├── data/
-│   ├── mdc_schema.json
-│   ├── adrg_schema.json
-│   ├── drg_schema.json
-│   └── procedure_mapping.json
-├── static/
-│   ├── index.html
-│   ├── style.css
-│   └── app.js
-└── tests/
-    ├── test_rules_loader.py
-    ├── test_diagnosis_matcher.py
-    ├── test_procedure_matcher.py
-    ├── test_cc_mcc_judge.py
-    ├── test_engine.py
-    ├── test_result_formatter.py
-    └── test_comparator.py
+├── .env.example
+├── package.json
+├── tsconfig.json
+└── README.md
 ```
+
+## 快速开始
+
+### 安装依赖
+
+```bash
+npm install
+```
+
+### 构建项目
+
+```bash
+npm run build
+```
+
+### 运行 CLI
+
+```bash
+# 交互模式
+npm run cli
+
+# 非交互模式（指定参数）
+npm run cli -- --diagnosis J18.901 --operations 31.1xxx
+```
+
+### 生成 HTML 报告
+
+```bash
+npm run cli -- --html --output report.html
+```
+
+## 使用示例
+
+```
+$ npm run cli
+
+? 请输入患者主诊断编码（如 J18.901）: J18.901
+? 请输入手术操作编码（如 31.1xxx，可多选用逗号分隔）: 31.1xxx
+? 请选择支付标准地市: 杭州市
+
+正在模拟 DRG 分组...
+
+✓ 预计入组: ES31 (呼吸系统感染/炎症, 含手术操作)
+✓ 支付金额: ¥12,450 (杭州市 DRG 标准)
+✓ 组内排位: 第 45% 分位 (费用略低于同组平均水平)
+
+建议: 当前方案费用处于合理范围，可考虑优化术后用药方案进一步控费。
+```
+
+## 数据说明
+
+### ADRG 规则表格式
+
+```csv
+mdc_code,adrg_code,adrg_name,diagnosis_codes,operation_codes,other_conditions
+AB,AB11,先天性心脏病,Q24.901,38.95,age<=30
+...
+```
+
+### DRG 支付标准格式
+
+```csv
+drg_code, city, payment_amount, case_type
+AB11,杭州市,15600,Adults
+AB11,北京市,16800,Adults
+...
+```
+
+## CLI 命令
+
+| 命令 | 说明 |
+|------|------|
+| `npm run cli` | 启动交互式 CLI |
+| `npm run cli -- --help` | 显示帮助信息 |
+| `npm run cli -- --diagnosis <code> --operations <codes>` | 非交互式模拟 |
+| `npm run cli -- --html --output <file>` | 生成 HTML 报告 |
+| `npm run cli -- --backtest` | 运行回测验证 |
+
+## HTML 报告解读指南
+
+生成的 HTML 报告包含以下部分：
+
+### 患者基本信息区
+- 显示患者性别、年龄、入院类型、主诊断、其他诊断和手术操作
+- 便于快速确认模拟的病例信息是否正确
+
+### 摘要卡片区
+- **最低支付额**：所有方案中最优的支付金额
+- **平均支付额**：所有方案的平均值
+- **最优方案**：综合评估后推荐的方案（绿色高亮）
+
+### 方案对比详情表
+| 字段 | 说明 |
+|------|------|
+| # | 方案序号 |
+| 方案名称 | 用户定义的方案名称 |
+| 主诊断 | ICD-10 编码和名称 |
+| 手术操作 | ICD-9-CM-3 编码和名称 |
+| DRG | 诊断相关组编码和名称 |
+| MDC | 主要诊断大类编码 |
+| 支付额 | 预计 DRG 支付金额（元） |
+| 组内排名 | 同组内排名/总病例数（百分比） |
+| 与基线对比 | 与第一个方案的节省/超支金额 |
+| 状态 | 分组成功/失败、节省/超支状态 |
+
+### 支付额对比图
+- ECharts 柱状图，直观展示各方案费用差异
+- 绿色柱表示最优方案，橙色表示基线方案，蓝色表示其他方案
+- 虚线表示平均值
+
+## 回测验证方法
+
+回测验证用于评估模拟器在历史病例上的分组准确性。
+
+### 运行回测
+
+```bash
+# 使用内置测试数据
+npm test
+
+# 或手动运行回测
+node -e "
+const { BacktestValidator } = require('./dist/validators/BacktestValidator');
+const { DrgGrouper } = require('./dist/classifiers/DrgGrouper');
+
+async function run() {
+  const grouper = new DrgGrouper({ dataPath: './data', cityCode: 'FZS' });
+  await grouper.initialize('adrg-rules-sample.csv', 'drg-payment-standards-sample.csv');
+  const validator = new BacktestValidator(grouper);
+  const cases = require('./data/historical-cases.json');
+  const result = await validator.runBacktest(cases);
+  console.log(validator.formatAsReport(result));
+}
+run();
+"
+```
+
+### 回测报告解读
+
+回测报告会输出以下指标：
+
+- **总病例数**：测试的历史病例总数
+- **匹配病例数**：成功匹配到 DRG 的病例数
+- **准确率**：匹配病例数 / 总病例数（百分比）
+- **是否达标**：准确率 ≥ 85% 为达标
+
+### 误差分析
+
+如果准确率未达标，报告会列出典型错误案例：
+
+- **期望 DRG**：历史病例原本预期的 DRG 编码
+- **实际 DRG**：模拟器实际分组的 DRG 编码
+- **错误类型**：不匹配的具体原因
+- **说明**：详细的差异描述
+
+### 注意事项
+
+- 回测准确率受限于示例规则表（23条 ADRG 规则）
+- 实际生产环境需要更完整的 DRG 规则库
+- 部分历史病例可能因为缺少手术操作而无法匹配（符合 DRG 分组规则）
 
 ## 免责声明
 
-本工具仅供辅助参考使用，不能替代专业医学判断。实际的DRG分组结果以当地医保经办机构的最终审核为准。使用本工具产生的任何决策后果由使用者自行承担。
+本工具仅供模拟参考，实际 DRG 分组结果以医保局官方系统为准。模拟结果不作为临床决策依据。
 
 ---
 

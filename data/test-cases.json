@@ -1,0 +1,85 @@
+[
+  {
+    "caseId": "TC001",
+    "description": "急性心肌梗死伴高血压 - 保守治疗",
+    "patientCase": {
+      "gender": "M",
+      "age": 62,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "I21.0", "name": "急性前壁心肌梗死", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "I10.0", "name": "高血压", "type": "diagnosis" }
+      ],
+      "surgeries": []
+    },
+    "expectedAdrg": "BB1",
+    "notes": "急性心肌梗死不伴手术，保守治疗"
+  },
+  {
+    "caseId": "TC002",
+    "description": "急性阑尾炎行腹腔镜手术",
+    "patientCase": {
+      "gender": "F",
+      "age": 45,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "K35.0", "name": "急性阑尾炎伴弥漫性腹膜炎", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "47.01", "name": "腹腔镜阑尾切除术", "type": "surgery" }
+      ]
+    },
+    "expectedAdrg": "DB1",
+    "notes": "阑尾炎伴手术，行腹腔镜切除"
+  },
+  {
+    "caseId": "TC003",
+    "description": "老年髋关节置换",
+    "patientCase": {
+      "gender": "F",
+      "age": 78,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "S72.0", "name": "股骨颈骨折", "type": "diagnosis" },
+      "secondaryDiagnoses": [
+        { "code": "I10.0", "name": "高血压", "type": "diagnosis" },
+        { "code": "E11.9", "name": "2型糖尿病", "type": "diagnosis" }
+      ],
+      "surgeries": [
+        { "code": "79.35", "name": "髋关节置换术", "type": "surgery" }
+      ]
+    },
+    "expectedAdrg": "FB1",
+    "notes": "股骨颈骨折伴糖尿病和高血压，行髋关节置换"
+  },
+  {
+    "caseId": "TC004",
+    "description": "新生儿呼吸窘迫综合征",
+    "patientCase": {
+      "gender": "M",
+      "age": 0,
+      "admissionType": "emergency",
+      "mainDiagnosis": { "code": "P22.0", "name": "新生儿呼吸窘迫综合征", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "93.90", "name": "持续正压通气CPAP", "type": "surgery" }
+      ]
+    },
+    "expectedAdrg": "IB1",
+    "notes": "新生儿呼吸窘迫，行呼吸机辅助"
+  },
+  {
+    "caseId": "TC005",
+    "description": "子宫肌瘤腹腔镜手术",
+    "patientCase": {
+      "gender": "F",
+      "age": 42,
+      "admissionType": "elective",
+      "mainDiagnosis": { "code": "D25.9", "name": "子宫肌瘤", "type": "diagnosis" },
+      "secondaryDiagnoses": [],
+      "surgeries": [
+        { "code": "68.41", "name": "腹腔镜子宫切除术", "type": "surgery" }
+      ]
+    },
+    "expectedAdrg": "GB1",
+    "notes": "子宫肌瘤行腹腔镜子宫切除术"
+  }
+]
